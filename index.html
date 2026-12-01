@@ -359,13 +359,27 @@ a.btn{text-decoration:none;display:inline-block}
 .lang{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
 .lang button{font:600 .76rem/1 var(--f-mono);letter-spacing:.08em;border:0;background:transparent;color:var(--ink);padding:.45rem .8rem;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+/* accounts */
+.acct{display:flex;gap:6px;align-items:center}
+.acct-b{font:600 .76rem/1 var(--f-mono);letter-spacing:.04em;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);padding:.45rem .8rem;cursor:pointer}
+.acct-b:hover{background:var(--chip)}
+.acct-dlg{border:1px solid var(--ink);border-radius:var(--r);background:var(--sheet);color:var(--ink);padding:20px 22px 18px;width:min(92vw,380px);font:400 1rem/1.5 var(--f-body)}
+.acct-dlg::backdrop{background:rgba(10,20,15,.55)}
+.acct-tabs{display:flex;gap:6px;margin-bottom:14px}
+.acct-tabs button{flex:1;font:600 .82rem/1 var(--f-mono);padding:.65rem .5rem;border:1px solid var(--rule-2);background:transparent;color:var(--ink);border-radius:var(--r);cursor:pointer}
+.acct-tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.acct-dlg label{display:block;font-weight:600;font-size:.9rem;margin:0 0 .35rem}
+.acct-dlg input{width:100%;font:500 1rem var(--f-mono);padding:.6rem .7rem;border:1px solid var(--rule-2);border-radius:var(--r);background:var(--paper);color:var(--ink)}
+.acct-hint{font-size:.82rem;color:var(--muted);margin:.45rem 0 0}
+.acct-msg{min-height:1.3em;margin:.5rem 0 0;font-size:.86rem;color:var(--bad)}
+.acct-act{display:flex;justify-content:flex-end;gap:8px;margin-top:.8rem}
 </style>
 <script>try{if(localStorage.getItem("stk-lang")==='"en"'){document.documentElement.setAttribute("data-lang","en");document.documentElement.setAttribute("lang","en");}}catch(e){}</script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#ban-do"><b><span data-l="vi">Sổ Tay Kế Toán Tài Chính</span><span data-l="en">Financial Accounting Handbook</span></b><span>Introduction to Financial Accounting · IFRS · Ch1–7</span></a>
-  <div class="top-r"><span class="pill" id="pill-known"></span><div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-setlang="vi" aria-pressed="true" title="Tiếng Việt">VI</button><button type="button" data-setlang="en" aria-pressed="false" title="English">EN</button></div></div>
+  <div class="top-r"><span class="pill" id="pill-known"></span><div class="acct" id="acct"></div><div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-setlang="vi" aria-pressed="true" title="Tiếng Việt">VI</button><button type="button" data-setlang="en" aria-pressed="false" title="English">EN</button></div></div>
 </header>
 
 <div class="shell">
@@ -3349,14 +3363,26 @@ Equipment | | 21,500
 </main>
 </div>
 
+<dialog class="acct-dlg" id="acct-dlg"></dialog>
+
 <script>
 (function(){
 "use strict";
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+/* Progress is saved per account: keys of the signed-in user get a "stk-u:<name>:" prefix.
+   Guests (nobody signed in) keep using the original keys. Language + the account list stay global. */
+const GLOBAL_KEYS = ["stk-lang", "stk-accounts", "stk-user"];
+let USER = null;
+try {
+  const u = JSON.parse(localStorage.getItem("stk-user")), a = JSON.parse(localStorage.getItem("stk-accounts"));
+  if (typeof u === "string" && Array.isArray(a) && a.indexOf(u) >= 0) USER = u;
+} catch(e){}
+const nsKey = k => USER && GLOBAL_KEYS.indexOf(k) < 0 ? "stk-u:" + USER + ":" + k : k;
 const store = {
-  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
-  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  get(k, d){ try { const v = localStorage.getItem(nsKey(k)); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(nsKey(k), JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(nsKey(k)); } catch(e){} }
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 const fmt = n => { const r = Math.round(n * 100) / 100; return r.toLocaleString("en-US", {maximumFractionDigits: 2}); };
@@ -4916,7 +4942,7 @@ function grade(){
 
 /* ===== state, persistence, rendering ===== */
 let S = null, armed = null, saveT = null;
-const save = () => { if (!S) { try { localStorage.removeItem(KEY); } catch (e) {} return; } store.set(KEY, {seed: S.seed, n: S.n, timer: S.timer, started: S.started, submitted: S.submitted, ans: S.ans}); };
+const save = () => { if (!S) { store.del(KEY); return; } store.set(KEY, {seed: S.seed, n: S.n, timer: S.timer, started: S.started, submitted: S.submitted, ans: S.ans}); };
 const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(() => { saveT = null; save(); }, 300); };
 function start(seed, n, timer){ S = {seed: seed >>> 0, n: n, timer: timer, started: Date.now(), submitted: false, ans: {}, exam: build(seed, n), res: null}; save(); }
 function restore(){ const d = store.get(KEY, null); if (!d || d.seed == null) return; try { S = {seed: d.seed, n: d.n || 5, timer: d.timer !== false, started: d.started || Date.now(), submitted: !!d.submitted, ans: d.ans || {}, exam: build(d.seed, d.n || 5), res: null}; if (S.submitted) S.res = grade(); } catch (e) { S = null; } }
@@ -5077,6 +5103,72 @@ function init(){
 return {init: init, render: render, _build: build, _grade: () => S && grade(), _bank: BANK};
 })();
 
+/* ---------- accounts: username only, no password (stored in this browser) ---------- */
+const ACCT = (function(){
+  const dlg = document.getElementById("acct-dlg"), bar = document.getElementById("acct");
+  let mode = "login";
+  const list = () => { const a = store.get("stk-accounts", []); return Array.isArray(a) ? a : []; };
+  const nameEl = () => dlg.querySelector("#acct-name");
+  function say(t){ const m = dlg.querySelector("#acct-msg"); if (m) m.textContent = t || ""; }
+  function problem(n){
+    if (!n) return T("Hãy nhập tên tài khoản.", "Please enter a username.");
+    const bad = [];
+    if (/\s/.test(n)) bad.push(T("khoảng cách", "spaces"));
+    if (n !== n.toLowerCase()) bad.push(T("chữ viết hoa", "capital letters"));
+    if (/[^\x00-\x7F]/.test(n)) bad.push(T("dấu", "accents"));
+    if (bad.length) return T("Tên tài khoản không được có " + bad.join(", ") + ".", "The username can’t contain " + bad.join(", ") + ".");
+    if (!/^[a-z0-9]+$/.test(n)) return T("Chỉ dùng chữ thường a–z và số 0–9, không ký tự đặc biệt.", "Use only lowercase a–z and digits 0–9, no special characters.");
+    if (n.length < 3 || n.length > 20) return T("Tên tài khoản dài 3–20 ký tự.", "The username must be 3–20 characters.");
+    return "";
+  }
+  function paintBar(){
+    bar.innerHTML = USER
+      ? '<span class="pill" title="' + T("Đang đăng nhập", "Logged in") + '">@' + esc(USER) + '</span><button type="button" class="acct-b" data-acct="logout">' + T("Đăng xuất", "Log out") + "</button>"
+      : '<button type="button" class="acct-b" data-acct="open">' + T("Đăng nhập / Đăng ký", "Log in / Register") + "</button>";
+  }
+  function paintDlg(){
+    const prev = nameEl() ? nameEl().value : "", reg = mode === "register";
+    dlg.setAttribute("aria-label", T("Tài khoản", "Account"));
+    dlg.innerHTML = '<form id="acct-form" novalidate>' +
+      '<div class="acct-tabs" role="tablist"><button type="button" role="tab" data-acct="login" aria-selected="' + !reg + '">' + T("Đăng nhập", "Log in") + '</button>' +
+      '<button type="button" role="tab" data-acct="register" aria-selected="' + reg + '">' + T("Đăng ký", "Register") + "</button></div>" +
+      '<label for="acct-name">' + T("Tên tài khoản", "Username") + "</label>" +
+      '<input id="acct-name" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="' + T("vd: nguyenvana", "e.g. nguyenvana") + '">' +
+      '<p class="acct-hint">' + T("Chữ thường a–z và số, không dấu, không khoảng cách, 3–20 ký tự. Không cần mật khẩu.", "Lowercase a–z and digits, no accents or spaces, 3–20 characters. No password needed.") + "</p>" +
+      '<p class="acct-msg" id="acct-msg" role="alert"></p>' +
+      '<div class="acct-act"><button type="button" class="btn" data-acct="close">' + T("Hủy", "Cancel") + '</button><button type="submit" class="btn pri">' + (reg ? T("Tạo tài khoản", "Create account") : T("Vào", "Log in")) + "</button></div></form>";
+    nameEl().value = prev;
+  }
+  function open(m){ mode = m; paintDlg(); if (!dlg.open) dlg.showModal(); nameEl().focus(); }
+  function submit(){
+    const n = nameEl().value.trim(), has = list().indexOf(n) >= 0;
+    let err = problem(n);
+    if (!err && mode === "login" && !has) err = T("Chưa có tài khoản “" + n + "”. Hãy chuyển sang tab Đăng ký.", "There is no account “" + n + "” yet. Switch to the Register tab.");
+    if (!err && mode === "register" && has) err = T("Tên “" + n + "” đã có người dùng. Hãy chọn tên khác hoặc đăng nhập.", "“" + n + "” is already taken. Pick another name or log in.");
+    if (err) { say(err); nameEl().focus(); return; }
+    if (mode === "register") { const a = list(); a.push(n); store.set("stk-accounts", a); }
+    store.set("stk-user", n);
+    if (store.get("stk-user", null) !== n) { say(T("Trình duyệt không cho lưu dữ liệu nên không thể đăng nhập.", "The browser blocks storage, so login isn’t possible.")); return; }
+    location.reload();
+  }
+  return {
+    init(){
+      paintBar();
+      document.addEventListener("click", e => {
+        const b = e.target.closest("[data-acct]"); if (!b) return;
+        const a = b.dataset.acct;
+        if (a === "open") open("login");
+        else if (a === "login" || a === "register") { mode = a; paintDlg(); nameEl().focus(); }
+        else if (a === "close") dlg.close();
+        else if (a === "logout") { store.del("stk-user"); location.reload(); }
+      });
+      dlg.addEventListener("submit", e => { e.preventDefault(); submit(); });
+      dlg.addEventListener("input", e => { if (e.target.id === "acct-name") { const n = e.target.value.trim(); say(n ? problem(n) : ""); } });
+    },
+    relang(){ paintBar(); if (dlg.open) paintDlg(); }
+  };
+})();
+
 /* ---------- progress, language & routing ---------- */
 function updatePill(){ $("#pill-known").textContent = FC.known.size + "/" + CARDS.length + T(" thẻ đã nhớ", " cards known"); }
 function renderProgress(){
@@ -5104,7 +5196,7 @@ function setLang(l){
 function applyLang(l){
   setLang(l);
   FC.paint(); QZ.paint(); DR.relang(); INV.relang(); DEP.relang(); RC.relang(); MID.render();
-  updatePill(); renderProgress();
+  updatePill(); renderProgress(); ACCT.relang();
 }
 const VIEWS = Array.from(new Set($$("[data-view]").map(v => v.dataset.view)));
 function route(){
@@ -5149,7 +5241,7 @@ document.addEventListener("keydown", e => {
 setLang(LANG);
 renderJE(); renderTA();
 FC.init(); QZ.init(); DR.init(); INV.init(); DEP.init(); RC.init(); MID.init();
-updatePill(); renderProgress();
+updatePill(); renderProgress(); ACCT.init();
 window.addEventListener("hashchange", route);
 route();
 })();
