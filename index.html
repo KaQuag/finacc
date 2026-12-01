@@ -373,6 +373,10 @@ a.btn{text-decoration:none;display:inline-block}
 .acct-hint{font-size:.82rem;color:var(--muted);margin:.45rem 0 0}
 .acct-msg{min-height:1.3em;margin:.5rem 0 0;font-size:.86rem;color:var(--bad)}
 .acct-act{display:flex;justify-content:flex-end;gap:8px;margin-top:.8rem}
+/* locked content */
+.nav a.locked{color:var(--muted)}
+.nav a.locked::after{content:"";flex:none;width:.8rem;height:.8rem;margin-left:auto;background:currentColor;opacity:.6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='7' width='10' height='8' rx='1.5'/%3E%3Cpath d='M5 7V5a3 3 0 016 0v2' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='7' width='10' height='8' rx='1.5'/%3E%3Cpath d='M5 7V5a3 3 0 016 0v2' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
+#lock-view .stamp{margin-bottom:.2rem}
 </style>
 <script>try{if(localStorage.getItem("stk-lang")==='"en"'){document.documentElement.setAttribute("data-lang","en");document.documentElement.setAttribute("lang","en");}}catch(e){}</script>
 </head>
@@ -3360,6 +3364,8 @@ Equipment | | 21,500
   <div id="ex-root"></div>
 </section>
 
+<section class="sheet" id="lock-view" hidden></section>
+
 </main>
 </div>
 
@@ -5105,7 +5111,8 @@ return {init: init, render: render, _build: build, _grade: () => S && grade(), _
 
 /* ---------- accounts: username only, no password (stored in this browser) ---------- */
 const ACCT = (function(){
-  const dlg = document.getElementById("acct-dlg"), bar = document.getElementById("acct");
+  const FREE = ["ban-do", "ch1"]; /* views open to guests; everything else needs an account */
+  const dlg = document.getElementById("acct-dlg"), bar = document.getElementById("acct"), lockEl = document.getElementById("lock-view");
   let mode = "login";
   const list = () => { const a = store.get("stk-accounts", []); return Array.isArray(a) ? a : []; };
   const nameEl = () => dlg.querySelector("#acct-name");
@@ -5139,6 +5146,16 @@ const ACCT = (function(){
       '<div class="acct-act"><button type="button" class="btn" data-acct="close">' + T("Hủy", "Cancel") + '</button><button type="submit" class="btn pri">' + (reg ? T("Tạo tài khoản", "Create account") : T("Vào", "Log in")) + "</button></div></form>";
     nameEl().value = prev;
   }
+  function paintLock(){
+    lockEl.innerHTML = '<p class="eyebrow"><span class="tag">' + T("Thành viên", "Members") + "</span>" + T("Nội dung đã khóa", "Locked content") + "</p>" +
+      '<span class="stamp">' + T("Cần đăng nhập", "Login required") + "</span>" +
+      '<h1 style="margin-top:1rem">' + T("Đăng nhập để xem tiếp", "Log in to keep reading") + "</h1>" +
+      '<p class="prose">' + T("Bản đồ &amp; công thức và Chương 1 mở cho mọi người xem thử. Các chương còn lại, Flashcards, Trắc nghiệm, Luyện Nợ/Có, công cụ, thi giữa kỳ và đề thi thử dành cho thành viên.",
+        "The map &amp; formulas and Chapter 1 are open to everyone as a preview. The other chapters, flashcards, quiz, debit/credit drill, tools, midterm guide and mock exams are for members.") + "</p>" +
+      '<p class="prose">' + T("Không cần mật khẩu: chỉ cần một tên tài khoản. Tiến độ học và lịch sử làm bài được lưu riêng cho bạn.",
+        "No password: just pick a username. Your progress and exam history are saved separately for you.") + "</p>" +
+      '<div class="practice"><button type="button" class="btn pri" data-acct="open">' + T("Đăng nhập", "Log in") + '</button><button type="button" class="btn" data-acct="open-reg">' + T("Tạo tài khoản", "Create account") + '</button><a class="btn" href="#ban-do" style="text-decoration:none">' + T("← Về Bản đồ", "← Back to the map") + "</a></div>";
+  }
   function open(m){ mode = m; paintDlg(); if (!dlg.open) dlg.showModal(); nameEl().focus(); }
   function submit(){
     const n = nameEl().value.trim(), has = list().indexOf(n) >= 0;
@@ -5154,10 +5171,12 @@ const ACCT = (function(){
   return {
     init(){
       paintBar();
+      $$(".nav a").forEach(a => { if (!USER && FREE.indexOf(a.getAttribute("href").slice(1)) < 0) a.classList.add("locked"); });
       document.addEventListener("click", e => {
         const b = e.target.closest("[data-acct]"); if (!b) return;
         const a = b.dataset.acct;
         if (a === "open") open("login");
+        else if (a === "open-reg") open("register");
         else if (a === "login" || a === "register") { mode = a; paintDlg(); nameEl().focus(); }
         else if (a === "close") dlg.close();
         else if (a === "logout") { store.del("stk-user"); location.reload(); }
@@ -5165,7 +5184,9 @@ const ACCT = (function(){
       dlg.addEventListener("submit", e => { e.preventDefault(); submit(); });
       dlg.addEventListener("input", e => { if (e.target.id === "acct-name") { const n = e.target.value.trim(); say(n ? problem(n) : ""); } });
     },
-    relang(){ paintBar(); if (dlg.open) paintDlg(); }
+    relang(){ paintBar(); if (dlg.open) paintDlg(); if (!lockEl.hidden) paintLock(); },
+    locked: v => !USER && FREE.indexOf(v) < 0,
+    showLock(on){ lockEl.hidden = !on; if (on) paintLock(); }
   };
 })();
 
@@ -5207,10 +5228,12 @@ function route(){
     const host = el && el.closest("[data-view]");
     if (host) { anchor = el; h = host.dataset.view; } else h = "ban-do";
   }
-  $$("[data-view]").forEach(v => { v.hidden = v.dataset.view !== h; });
+  const locked = ACCT.locked(h);
+  $$("[data-view]").forEach(v => { v.hidden = locked || v.dataset.view !== h; });
+  ACCT.showLock(locked);
   $$(".nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + h));
   if (h === "ban-do") renderProgress();
-  if (h === "thi-thu") MID.render();
+  if (h === "thi-thu" && !locked) MID.render();
   if (anchor && anchor.offsetParent !== null) anchor.scrollIntoView({block: "start"}); else window.scrollTo(0, 0);
   const on = $(".nav a.on");
   if (on && window.innerWidth < 980) { const nav = $(".nav"); nav.scrollLeft = on.offsetLeft - nav.clientWidth / 2 + on.clientWidth / 2; }
