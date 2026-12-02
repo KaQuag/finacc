@@ -377,6 +377,28 @@ a.btn{text-decoration:none;display:inline-block}
 .nav a.locked{color:var(--muted)}
 .nav a.locked::after{content:"";flex:none;width:.8rem;height:.8rem;margin-left:auto;background:currentColor;opacity:.6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='7' width='10' height='8' rx='1.5'/%3E%3Cpath d='M5 7V5a3 3 0 016 0v2' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='7' width='10' height='8' rx='1.5'/%3E%3Cpath d='M5 7V5a3 3 0 016 0v2' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
 #lock-view .stamp{margin-bottom:.2rem}
+.acct-dlg.wide{width:min(94vw,540px)}
+.own-tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+.own-tbl th,.own-tbl td{padding:.4rem .35rem;border-bottom:1px solid var(--rule);text-align:left}
+.own-tbl .btn{padding:.25rem .6rem;font-size:.78rem}
+.site-foot{max-width:1580px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left,0px)) calc(30px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule);text-align:center;font:500 .8rem/1.7 var(--f-mono);color:var(--muted);letter-spacing:.02em}
+.site-foot b{color:var(--ink)}
+.acct-dlg::backdrop{backdrop-filter:blur(6px)}
+.fx2-bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);z-index:70;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .acct-dlg[open]{animation:fx2Pop .32s var(--ease)}
+  @keyframes fx2Pop{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
+  .nav a{animation:fx2Nav .55s var(--ease) both;animation-delay:calc(var(--i,0)*45ms)}
+  @keyframes fx2Nav{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+  .btn,.acct-b{position:relative;overflow:hidden}
+  .fx2-rip{position:absolute;border-radius:50%;background:currentColor;opacity:.28;transform:scale(0);animation:fx2Rip .6s ease-out forwards;pointer-events:none}
+  @keyframes fx2Rip{to{transform:scale(1);opacity:0}}
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    main > .sheet h1{background:linear-gradient(100deg,var(--ink) 35%,var(--accent) 50%,var(--ink) 65%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fx2Shine 9s ease-in-out infinite}
+    @keyframes fx2Shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+  }
+  .chcard{will-change:transform}
+}
 
 /* =====================================================================
    v2 VISUAL LAYER — Modern Editorial Financial Ledger
@@ -941,7 +963,8 @@ body.ref-open .nav .nav-cnt,body.ref-open .nav .nav-dot{display:none}
   .ex-q,.ex-req,.je-block,.ex-score{break-inside:avoid;box-shadow:none!important}
 }
 </style>
-<script>try{if(localStorage.getItem("stk-lang")==='"en"'){document.documentElement.setAttribute("data-lang","en");document.documentElement.setAttribute("lang","en");}var th=JSON.parse(localStorage.getItem("stk-theme")||"null");if(th==="light"||th==="dark")document.documentElement.setAttribute("data-theme",th);}catch(e){}</script>
+<script>try{if(!localStorage.getItem("stk-lang-init")){localStorage.removeItem("stk-lang");localStorage.setItem("stk-lang-init","1");}if(localStorage.getItem("stk-lang")!=='"vi"'){document.documentElement.setAttribute("data-lang","en");document.documentElement.setAttribute("lang","en");}var th=JSON.parse(localStorage.getItem("stk-theme")||"null");if(th==="light"||th==="dark")document.documentElement.setAttribute("data-theme",th);}catch(e){}</script>
+<meta name="author" content="Nguyễn Quang Khánh"><meta name="copyright" content="© 2026 Nguyễn Quang Khánh">
 </head>
 <body>
 <div class="bg-fx" aria-hidden="true"></div>
@@ -3945,6 +3968,8 @@ Equipment | | 21,500
 <aside class="rail" id="side-rail" aria-label="Trợ lý học tập"></aside>
 </div>
 
+<footer class="site-foot"><span data-l="vi">© 2026 <b>Nguyễn Quang Khánh</b>. Bảo lưu mọi quyền. Trang web và toàn bộ nội dung thuộc quyền sở hữu của tác giả.</span><span data-l="en">© 2026 <b>Nguyễn Quang Khánh</b>. All rights reserved. This website and its content are owned by the author.</span></footer>
+
 <dialog class="acct-dlg" id="acct-dlg"></dialog>
 <dialog class="cmd-dlg" id="cmd-dlg"></dialog>
 <aside class="ex-ref" id="ex-ref" hidden></aside>
@@ -3958,10 +3983,11 @@ const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 /* Progress is saved per account: keys of the signed-in user get a "stk-u:<name>:" prefix.
    Guests (nobody signed in) keep using the original keys. Language + the account list stay global. */
 const GLOBAL_KEYS = ["stk-lang", "stk-accounts", "stk-user", "stk-theme", "stk-ref-w", "stk-ref-h"];
+const OWNER = "kquang91"; /* built-in owner account */
 let USER = null;
 try {
   const u = JSON.parse(localStorage.getItem("stk-user")), a = JSON.parse(localStorage.getItem("stk-accounts"));
-  if (typeof u === "string" && Array.isArray(a) && a.indexOf(u) >= 0) USER = u;
+  if (typeof u === "string" && (u === OWNER || (Array.isArray(a) && a.indexOf(u) >= 0))) USER = u;
 } catch(e){}
 const nsKey = k => USER && GLOBAL_KEYS.indexOf(k) < 0 ? "stk-u:" + USER + ":" + k : k;
 const store = {
@@ -4517,7 +4543,7 @@ const RC_EN = [
 ];
 
 /* ---------- i18n wiring ---------- */
-let LANG = store.get("stk-lang", "vi") === "en" ? "en" : "vi";
+let LANG = store.get("stk-lang", "en") === "vi" ? "vi" : "en";
 const T = (vi, en) => LANG === "en" ? en : vi;
 const chName = ch => (LANG === "en" ? CH_NAMES_EN : CH_NAMES)[ch];
 (function attachEnglish(){
@@ -6272,11 +6298,36 @@ return {init: init, render: render, renderArchive: renderArchive, syncChrome: sy
 })();
 
 /* ---------- accounts: username only, no password (stored in this browser) ---------- */
+/* ---------- extra motion: scroll bar, nav stagger, button ripple, card tilt ---------- */
+(function(){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const bar = document.createElement("div"); bar.className = "fx2-bar"; document.body.appendChild(bar);
+  const upd = () => { const h = document.documentElement; bar.style.transform = "scaleX(" + h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) + ")"; };
+  addEventListener("scroll", upd, {passive: true}); addEventListener("hashchange", () => setTimeout(upd, 60)); upd();
+  $$(".nav a").forEach((a, i) => a.style.setProperty("--i", i));
+  document.addEventListener("pointerdown", e => {
+    const b = e.target.closest && e.target.closest(".btn,.acct-b"); if (!b) return;
+    const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2, d = document.createElement("span");
+    d.className = "fx2-rip"; d.style.cssText = "width:" + s + "px;height:" + s + "px;left:" + (e.clientX - r.left - s / 2) + "px;top:" + (e.clientY - r.top - s / 2) + "px";
+    b.appendChild(d); setTimeout(() => d.remove(), 650);
+  });
+  if (matchMedia("(hover:hover)").matches) {
+    let cur = null; const reset = () => { if (cur) { cur.style.transform = ""; cur = null; } };
+    document.addEventListener("pointermove", e => {
+      const c = e.target.closest && e.target.closest(".chcard");
+      if (cur && cur !== c) reset(); if (!c) return; cur = c;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = "perspective(900px) translateY(-3px) rotateX(" + (.5 - y) * 4 + "deg) rotateY(" + (x - .5) * 5 + "deg)";
+    });
+    document.documentElement.addEventListener("pointerleave", reset);
+  }
+})();
+
 const ACCT = (function(){
   const FREE = ["ban-do", "ch1"]; /* views open to guests; everything else needs an account */
   const dlg = document.getElementById("acct-dlg"), bar = document.getElementById("acct"), lockEl = document.getElementById("lock-view");
   let mode = "login";
-  const list = () => { const a = store.get("stk-accounts", []); return Array.isArray(a) ? a : []; };
+  const list = () => { const a = store.get("stk-accounts", []), r = Array.isArray(a) ? a.slice() : []; if (r.indexOf(OWNER) < 0) r.unshift(OWNER); return r; };
   const nameEl = () => dlg.querySelector("#acct-name");
   function say(t){ const m = dlg.querySelector("#acct-msg"); if (m) m.textContent = t || ""; }
   function problem(n){
@@ -6292,7 +6343,7 @@ const ACCT = (function(){
   }
   function paintBar(){
     bar.innerHTML = USER
-      ? '<span class="pill" title="' + T("Đang đăng nhập", "Logged in") + '">@' + esc(USER) + '</span><button type="button" class="acct-b" data-acct="logout">' + T("Đăng xuất", "Log out") + "</button>"
+      ? '<span class="pill" title="' + T("Đang đăng nhập", "Logged in") + '">@' + esc(USER) + (USER === OWNER ? " · " + T("chủ sở hữu", "owner") : "") + '</span><button type="button" class="acct-b" data-acct="data">' + T("Dữ liệu", "Data") + '</button><button type="button" class="acct-b" data-acct="logout">' + T("Đăng xuất", "Log out") + "</button>"
       : '<button type="button" class="acct-b" data-acct="open">' + T("Đăng nhập / Đăng ký", "Log in / Register") + "</button>";
   }
   function paintDlg(){
@@ -6318,6 +6369,50 @@ const ACCT = (function(){
         "No password: just pick a username. Your progress and exam history are saved separately for you.") + "</p>" +
       '<div class="practice"><button type="button" class="btn pri" data-acct="open">' + T("Đăng nhập", "Log in") + '</button><button type="button" class="btn" data-acct="open-reg">' + T("Tạo tài khoản", "Create account") + '</button><a class="btn" href="#ban-do" style="text-decoration:none">' + T("← Về Bản đồ", "← Back to the map") + "</a></div>";
   }
+  const dd = document.createElement("dialog"); dd.className = "acct-dlg wide"; document.body.appendChild(dd);
+  const dsay = t => { const m = dd.querySelector("#data-msg"); if (m) m.textContent = t || ""; };
+  const stat = n => { const g = k => { try { return JSON.parse(localStorage.getItem("stk-u:" + n + ":" + k)); } catch (e) { return null; } }; const a = g("stk-known"), h = g("stk-exam-hist"); return [Array.isArray(a) ? a.length : 0, Array.isArray(h) ? h.length : 0]; };
+  function paintData(){
+    const own = USER === OWNER;
+    const rows = own ? list().map(n => { const s = stat(n); return "<tr><td>@" + esc(n) + (n === OWNER ? " · " + T("chủ sở hữu", "owner") : "") + "</td><td>" + s[0] + "</td><td>" + s[1] + "</td><td>" + (n === OWNER ? "" : '<button type="button" class="btn" data-acct="del" data-name="' + esc(n) + '">' + T("Xóa", "Delete") + "</button>") + "</td></tr>"; }).join("") : "";
+    dd.innerHTML = '<h2 style="margin:0 0 .4rem;font:700 1.15rem var(--f-display)">' + T("Dữ liệu & tài khoản", "Data &amp; accounts") + "</h2>" +
+      '<p class="acct-hint">' + T("Tài khoản và tiến độ được lưu trong trình duyệt này. Hãy xuất bản sao lưu để chuyển sang thiết bị khác.", "Accounts and progress are stored in this browser. Export a backup to move them to another device.") + "</p>" +
+      '<div class="acct-act" style="justify-content:flex-start;flex-wrap:wrap"><button type="button" class="btn" data-acct="exp">' + T("Xuất dữ liệu của tôi", "Export my data") + '</button>' + (own ? '<button type="button" class="btn" data-acct="expall">' + T("Xuất toàn bộ", "Export everything") + "</button>" : "") + '<button type="button" class="btn" data-acct="imp">' + T("Nhập sao lưu", "Import backup") + "</button></div>" +
+      (own ? '<h3 style="margin:1rem 0 .2rem;font-size:.95rem">' + T("Tất cả tài khoản", "All accounts") + '</h3><div style="max-height:36vh;overflow:auto"><table class="own-tbl"><tr><th>' + T("Tài khoản", "Account") + "</th><th>" + T("Thẻ nhớ", "Cards") + "</th><th>" + T("Bài thi", "Exams") + "</th><th></th></tr>" + rows + "</table></div>" : "") +
+      '<input type="file" id="acct-file" accept=".json,application/json" hidden><p class="acct-msg" id="data-msg" role="status"></p><div class="acct-act"><button type="button" class="btn pri" data-acct="dclose">' + T("Đóng", "Close") + "</button></div>";
+  }
+  function dump(all){
+    const data = {}, pre = "stk-u:" + USER + ":";
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (all ? k.indexOf("stk-u:") === 0 : k.indexOf(pre) === 0) data[k] = localStorage.getItem(k); }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({app: "stk", v: 1, accounts: all ? list() : [USER], data: data}, null, 1)], {type: "application/json"}));
+    a.download = "stk-" + (all ? "all" : USER) + "-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    dsay(T("Đã xuất tệp sao lưu.", "Backup file exported."));
+  }
+  function load(file){
+    const rd = new FileReader();
+    rd.onload = () => { try {
+      const o = JSON.parse(rd.result); if (!o || o.app !== "stk" || typeof o.data !== "object") throw 0;
+      const accs = list(); let n = 0;
+      Object.keys(o.data).forEach(k => {
+        const m = /^stk-u:([a-z0-9]{3,20}):stk-[a-z-]+$/.exec(k);
+        if (!m || typeof o.data[k] !== "string" || (USER !== OWNER && m[1] !== USER)) return;
+        if (accs.indexOf(m[1]) < 0) accs.push(m[1]);
+        localStorage.setItem(k, o.data[k]); n++;
+      });
+      if (n) { store.set("stk-accounts", accs); dsay(T("Đã nhập " + n + " mục. Đang tải lại…", "Imported " + n + " items. Reloading…")); setTimeout(() => location.reload(), 700); }
+      else dsay(T("Tệp này không có dữ liệu của tài khoản của bạn.", "This file has no data for your account."));
+    } catch (e) { dsay(T("Tệp sao lưu không hợp lệ.", "Invalid backup file.")); } };
+    rd.readAsText(file);
+  }
+  function del(n){
+    if (USER !== OWNER || n === OWNER || !confirm(T("Xóa tài khoản “" + n + "” và toàn bộ dữ liệu của nó?", "Delete account “" + n + "” and all its data?"))) return;
+    const pre = "stk-u:" + n + ":", rm = [];
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.indexOf(pre) === 0) rm.push(k); }
+    rm.forEach(k => localStorage.removeItem(k));
+    store.set("stk-accounts", list().filter(x => x !== n)); paintData();
+  }
+  dd.addEventListener("change", e => { if (e.target.id === "acct-file" && e.target.files[0]) load(e.target.files[0]); });
   function open(m){ mode = m; paintDlg(); if (!dlg.open) dlg.showModal(); nameEl().focus(); }
   function submit(){
     const n = nameEl().value.trim(), has = list().indexOf(n) >= 0;
@@ -6341,12 +6436,18 @@ const ACCT = (function(){
         else if (a === "open-reg") open("register");
         else if (a === "login" || a === "register") { mode = a; paintDlg(); nameEl().focus(); }
         else if (a === "close") dlg.close();
+        else if (a === "data") { paintData(); dd.showModal(); }
+        else if (a === "dclose") dd.close();
+        else if (a === "exp") dump(false);
+        else if (a === "expall" && USER === OWNER) dump(true);
+        else if (a === "imp") dd.querySelector("#acct-file").click();
+        else if (a === "del") del(b.dataset.name);
         else if (a === "logout") { store.del("stk-user"); location.reload(); }
       });
       dlg.addEventListener("submit", e => { e.preventDefault(); submit(); });
       dlg.addEventListener("input", e => { if (e.target.id === "acct-name") { const n = e.target.value.trim(); say(n ? problem(n) : ""); } });
     },
-    relang(){ paintBar(); if (dlg.open) paintDlg(); if (!lockEl.hidden) paintLock(); },
+    relang(){ paintBar(); if (dlg.open) paintDlg(); if (dd.open) paintData(); if (!lockEl.hidden) paintLock(); },
     locked: v => !USER && FREE.indexOf(v) < 0,
     showLock(on){ lockEl.hidden = !on; if (on) paintLock(); }
   };
