@@ -1095,6 +1095,14 @@ body.ref-open .nav-foot{display:none}
   .sheet::before{display:none!important}
   .ex-q,.ex-req,.je-block,.ex-score{break-inside:avoid;box-shadow:none!important}
 }
+/* ===== Subject switcher (shared with FinAcc page) ===== */
+.subj{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--rule-2);border-radius:999px;background:var(--sheet);box-shadow:var(--sh-1)}
+.subj a{display:inline-flex;align-items:center;gap:.45rem;font:600 .78rem/1 var(--f-mono);letter-spacing:.03em;text-decoration:none;color:var(--muted);padding:.5rem .9rem;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.subj a .sk{font-size:.66rem;border:1px solid currentColor;border-radius:4px;padding:.1rem .25rem;opacity:.8}
+.subj a:hover{color:var(--ink);background:var(--chip)}
+.subj a.on{background:var(--grad);color:#fff;box-shadow:0 6px 16px -8px rgba(13,104,73,.7)}
+@media (max-width:640px){.subj{order:3;width:100%;justify-content:stretch}.subj a{flex:1;justify-content:center}}
+@media (min-width:641px) and (max-width:1679px){.subj.compact .full{display:none}.subj.compact a{padding:.5rem .75rem}.subj.compact a .sk{border:0;padding:0;font-size:.78rem;opacity:1}}
 </style>
 <script>try{if(!localStorage.getItem("stk-lang-init")){localStorage.removeItem("stk-lang");localStorage.setItem("stk-lang-init","1");}if(localStorage.getItem("stk-lang")!=='"vi"'){document.documentElement.setAttribute("data-lang","en");document.documentElement.setAttribute("lang","en");}var th=JSON.parse(localStorage.getItem("stk-theme")||"null");if(th==="light"||th==="dark")document.documentElement.setAttribute("data-theme",th);}catch(e){}</script>
 <meta name="author" content="Nguyễn Quang Khánh"><meta name="copyright" content="© 2026 Nguyễn Quang Khánh">
@@ -1106,6 +1114,7 @@ body.ref-open .nav-foot{display:none}
 <div class="topbar" id="topbar">
 <header class="top">
   <a class="brand" href="#ban-do"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M12 6v13"/><path d="M6.5 11h3M14.5 11h3M6.5 14.5h3M14.5 14.5h3"/><path d="M4 21h16" stroke-opacity=".7"/></svg></span><span class="bt"><b><span data-l="vi">Sổ Tay Kế Toán Tài Chính</span><span data-l="en">Financial Accounting Handbook</span></b><span>Introduction to Financial Accounting · IFRS · Ch1–7</span></span></a>
+  <nav class="subj compact" aria-label="Môn học / Subject"><a href="./index.html#ban-do" class="on" aria-current="page" title="Financial Accounting"><span class="sk">FIN</span><span class="full">FinAcc</span></a><a href="./cct/index.html#tong-quan" title="Critical &amp; Creative Thinking"><span class="sk">CCT</span><span class="full">Critical Thinking</span></a></nav>
   <div class="top-r"><button type="button" class="cmd-b" id="cmd-b" title="Tìm nhanh (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span><span data-l="vi">Tìm nhanh…</span><span data-l="en">Quick search…</span></span><kbd>Ctrl K</kbd></button><span class="pill" id="pill-known"></span><div class="acct" id="acct"></div><button type="button" class="icon-b" id="theme-b" aria-label="Giao diện sáng/tối" title="Giao diện"></button><div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-setlang="vi" aria-pressed="true" title="Tiếng Việt">VI</button><button type="button" data-setlang="en" aria-pressed="false" title="English">EN</button></div></div>
 </header>
 </div>
