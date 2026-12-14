@@ -1103,18 +1103,113 @@ body.ref-open .nav-foot{display:none}
 .subj a.on{background:var(--grad);color:#fff;box-shadow:0 6px 16px -8px rgba(13,104,73,.7)}
 @media (max-width:640px){.subj{order:3;width:100%;justify-content:stretch}.subj a{flex:1;justify-content:center}}
 @media (min-width:641px) and (max-width:1679px){.subj.compact .full{display:none}.subj.compact a{padding:.5rem .75rem}.subj.compact a .sk{border:0;padding:0;font-size:.78rem;opacity:1}}
+
+/* ===== CCT-specific components (built on FinAcc tokens) ===== */
+.c-arg{font-family:var(--f-mono);font-size:.84rem;line-height:1.7;background:var(--chip);border:1px solid var(--rule);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;white-space:pre-wrap;overflow-x:auto}
+.c-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:1rem 0}
+.c-two > div{border:1px solid var(--rule);border-radius:14px;background:var(--sheet);padding:.85rem 1rem;box-shadow:var(--sh-1)}
+.c-two > div .lab{margin-bottom:.3rem}
+.c-two p{margin:.2rem 0}
+.c-hdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.c-hdr .practice{margin-top:0}
+
+/* setup */
+.c-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:1rem 0}
+.c-mode{text-align:left;border:1.5px solid var(--rule-2);border-radius:16px;background:var(--sheet);padding:1rem 1.1rem;cursor:pointer;color:var(--ink);font:inherit;box-shadow:var(--sh-1);transition:border-color .2s,transform .2s var(--ease)}
+.c-mode:hover{transform:translateY(-2px)}
+.c-mode b{display:block;font-family:var(--f-display);font-stretch:88%;font-size:1.12rem;margin-bottom:.2rem}
+.c-mode span{font-size:.88rem;color:var(--muted)}
+.c-mode.on{border-color:var(--accent);background:var(--grad-soft),var(--sheet)}
+.c-field{margin:1.1rem 0}
+.c-field > .lab{margin-bottom:.5rem}
+
+/* exam */
+.c-bar{position:sticky;top:calc(var(--hdr-h) + 10px);z-index:6;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--rule);border-radius:14px;padding:.6rem .8rem;margin-bottom:1.2rem;box-shadow:var(--sh-1)}
+.c-bar .bar{flex:1;min-width:120px;height:7px}
+.c-bar .bar i{display:block;height:100%;background:var(--grad);border-radius:999px}
+.c-timer{font:600 1.05rem/1 var(--f-mono);padding:.45rem .75rem;border-radius:10px;border:1px solid var(--rule-2);background:var(--sheet);font-variant-numeric:tabular-nums}
+.c-timer.low{color:var(--bad);border-color:var(--bad);animation:cPulse 1s infinite}
+@keyframes cPulse{50%{opacity:.55}}
+.c-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.6rem}
+.c-tag{font:600 .74rem/1 var(--f-mono);letter-spacing:.04em;border-radius:999px;padding:.32rem .65rem;background:var(--chip);color:var(--muted)}
+.c-tag.acc{background:var(--grad-soft);color:var(--accent);border:1px solid rgba(36,157,122,.35)}
+.c-tag.ok{background:var(--okbg);color:var(--ok)} .c-tag.no{background:var(--badbg);color:var(--bad)} .c-tag.sk{background:var(--bm-bg);color:var(--bm)}
+.c-qtext{font-family:var(--f-display);font-stretch:94%;font-weight:640;font-size:1.22rem;line-height:1.45;margin:.2rem 0 1.1rem;max-width:80ch}
+.c-opts{display:flex;flex-direction:column;gap:10px;max-width:80ch}
+.c-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;font-size:1rem;line-height:1.5;color:var(--ink);padding:.8rem .95rem;border:1.5px solid var(--rule-2);border-radius:14px;background:var(--sheet);cursor:pointer;transition:border-color .15s,background .15s,transform .15s var(--ease)}
+.c-opt:hover:not(:disabled){border-color:var(--accent);transform:translateX(2px)}
+.c-opt .k{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:600 .8rem/1 var(--f-mono);background:var(--chip);color:var(--ink)}
+.c-opt.sel{border-color:var(--accent);background:var(--grad-soft),var(--sheet)}
+.c-opt.sel .k{background:var(--grad);color:#fff}
+.c-opt.right{border-color:var(--ok);background:var(--okbg)}
+.c-opt.right .k{background:var(--ok);color:#fff}
+.c-opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.c-opt.wrong .k{background:var(--bad);color:#fff}
+.c-opt:disabled{cursor:default}
+.c-exp{margin:1rem 0 0;max-width:80ch;border-radius:14px;padding:.85rem 1rem;background:var(--chip);border-left:4px solid var(--accent);font-size:.95rem}
+.c-exp b{display:block;margin-bottom:.25rem}
+.c-nav{display:flex;justify-content:space-between;gap:10px;margin-top:1.4rem;flex-wrap:wrap;max-width:80ch}
+.c-nav .btn{min-width:120px}
+.btn.c-flag.on{border-color:var(--bm);background:var(--bm-bg);color:var(--bm)}
+.c-gridwrap{margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid var(--rule)}
+.c-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;max-width:80ch}
+.c-grid button{aspect-ratio:1;border:1px solid var(--rule-2);background:var(--sheet);color:var(--ink);border-radius:9px;font:600 .78rem/1 var(--f-mono);cursor:pointer;position:relative;padding:0}
+.c-grid button.ans{background:var(--grad-soft),var(--sheet);border-color:var(--accent);color:var(--accent)}
+.c-grid button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.c-grid button.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.c-grid button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.c-grid button.flag::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--bm)}
+.c-legend{display:flex;flex-wrap:wrap;gap:12px;font:500 .74rem/1 var(--f-mono);color:var(--muted);margin:.8rem 0}
+.c-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--rule-2)}
+.kbd{font:500 .7rem/1 var(--f-mono);border:1px solid var(--rule-2);border-bottom-width:2px;border-radius:5px;padding:.1rem .35rem;background:var(--sheet)}
+
+/* result */
+.c-res{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;margin:1.2rem 0}
+.c-card{border:1px solid var(--rule);border-radius:18px;background:var(--sheet);padding:1.1rem 1.2rem;box-shadow:var(--sh-1)}
+.c-ring{--p:0;position:relative;width:150px;height:150px;margin:.4rem auto .8rem;border-radius:50%;background:conic-gradient(var(--c,var(--accent)) calc(var(--p) * 1%),var(--chip) 0);display:grid;place-items:center}
+.c-ring::before{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--sheet)}
+.c-ring div{position:relative;text-align:center;font-family:var(--f-display);font-weight:800;font-size:2.2rem;line-height:1}
+.c-ring small{display:block;font:500 .74rem/1.3 var(--f-mono);color:var(--muted);margin-top:.35rem}
+.c-tb{display:grid;grid-template-columns:minmax(120px,190px) 1fr 54px;gap:12px;align-items:center;margin:.55rem 0;font-size:.9rem}
+.c-tb .bar{height:8px}
+.c-tb .bar i{display:block;height:100%;border-radius:999px}
+.c-tb .n{text-align:right;font-family:var(--f-mono);font-size:.8rem}
+.c-filters{display:flex;gap:6px;flex-wrap:wrap;margin:1.6rem 0 1rem}
+.c-rv{border:1px solid var(--rule);border-radius:16px;background:var(--sheet);padding:1rem 1.1rem;margin-bottom:12px;box-shadow:var(--sh-1)}
+.c-rv .c-qtext{font-size:1.05rem;margin-bottom:.8rem}
+.c-rv .c-opt{font-size:.93rem;padding:.6rem .8rem;cursor:default}
+@media (max-width:760px){.c-res{grid-template-columns:1fr}.c-tb{grid-template-columns:100px 1fr 46px}}
+@media (max-width:979px){.c-bar{top:62px}}
+@media (max-width:640px){.c-bar{gap:8px}.c-bar .bar{flex:1 1 100%;order:5}.c-bar #progTxt{margin-left:auto}.c-nav .btn{flex:1;min-width:0;padding:.55rem .5rem}}
+
+/* modal + resume */
+.c-modal{position:fixed;inset:0;z-index:80;background:rgba(8,14,11,.5);display:none;place-items:center;padding:20px}
+.c-modal.show{display:grid}
+.c-modal .c-card{max-width:440px;width:100%;padding:1.3rem 1.4rem;box-shadow:var(--sh-3)}
+.c-modal h3{margin:0 0 .4rem}
+.c-modal .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:1rem}
+.c-resume{display:none;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--bm);background:var(--bm-bg);color:var(--ink);border-radius:14px;padding:.7rem .9rem;margin:0 0 1rem}
+.c-resume.show{display:flex}
+.c-resume b{color:var(--bm)}
+.rail-ex-foot .btn{width:100%}
+
+/* ===== single-file subject switching ===== */
+body.subj-cct > .topbar, body.subj-cct > .shell, body.subj-cct > .site-foot,
+body.subj-cct > #ex-dock-host, body.subj-cct > .ex-ref{display:none!important}
+body:not(.subj-cct) #cct-app{display:none!important}
 </style>
 <script>try{if(!localStorage.getItem("stk-lang-init")){localStorage.removeItem("stk-lang");localStorage.setItem("stk-lang-init","1");}if(localStorage.getItem("stk-lang")!=='"vi"'){document.documentElement.setAttribute("data-lang","en");document.documentElement.setAttribute("lang","en");}var th=JSON.parse(localStorage.getItem("stk-theme")||"null");if(th==="light"||th==="dark")document.documentElement.setAttribute("data-theme",th);}catch(e){}</script>
 <meta name="author" content="Nguyễn Quang Khánh"><meta name="copyright" content="© 2026 Nguyễn Quang Khánh">
 </head>
 <body>
+<script>if(/^#cct(-|$)/.test(location.hash))document.body.classList.add("subj-cct")</script>
 <div class="bg-fx" aria-hidden="true"></div>
 <div id="sprog" aria-hidden="true"></div>
 <div id="toast-host" aria-live="polite"></div>
 <div class="topbar" id="topbar">
 <header class="top">
   <a class="brand" href="#ban-do"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M12 6v13"/><path d="M6.5 11h3M14.5 11h3M6.5 14.5h3M14.5 14.5h3"/><path d="M4 21h16" stroke-opacity=".7"/></svg></span><span class="bt"><b><span data-l="vi">Sổ Tay Kế Toán Tài Chính</span><span data-l="en">Financial Accounting Handbook</span></b><span>Introduction to Financial Accounting · IFRS · Ch1–7</span></span></a>
-  <nav class="subj compact" aria-label="Môn học / Subject"><a href="./index.html#ban-do" class="on" aria-current="page" title="Financial Accounting"><span class="sk">FIN</span><span class="full">FinAcc</span></a><a href="./cct/index.html#tong-quan" title="Critical &amp; Creative Thinking"><span class="sk">CCT</span><span class="full">Critical Thinking</span></a></nav>
+  <nav class="subj compact" aria-label="Môn học / Subject"><a href="#ban-do" class="on" aria-current="page" data-subj="fin" title="Financial Accounting"><span class="sk">FIN</span><span class="full">FinAcc</span></a><a href="#cct" data-subj="cct" title="Critical &amp; Creative Thinking"><span class="sk">CCT</span><span class="full">Critical Thinking</span></a></nav>
   <div class="top-r"><button type="button" class="cmd-b" id="cmd-b" title="Tìm nhanh (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span><span data-l="vi">Tìm nhanh…</span><span data-l="en">Quick search…</span></span><kbd>Ctrl K</kbd></button><span class="pill" id="pill-known"></span><div class="acct" id="acct"></div><button type="button" class="icon-b" id="theme-b" aria-label="Giao diện sáng/tối" title="Giao diện"></button><div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-setlang="vi" aria-pressed="true" title="Tiếng Việt">VI</button><button type="button" data-setlang="en" aria-pressed="false" title="English">EN</button></div></div>
 </header>
 </div>
@@ -4119,6 +4214,564 @@ Equipment | | 21,500
 </div>
 
 <footer class="site-foot"><span data-l="vi">© 2026 <b>Nguyễn Quang Khánh</b>. Bảo lưu mọi quyền. Trang web và toàn bộ nội dung thuộc quyền sở hữu của tác giả.</span><span data-l="en">© 2026 <b>Nguyễn Quang Khánh</b>. All rights reserved. This website and its content are owned by the author.</span></footer>
+
+<!-- ======================= CRITICAL & CREATIVE THINKING (CCT) ======================= -->
+<div id="cct-app">
+<div class="topbar" id="cct-topbar">
+<header class="top">
+  <a class="brand" href="#cct"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5a3.5 3.5 0 0 0-3.4 4.3A3.5 3.5 0 0 0 5 14.5a3.5 3.5 0 0 0 4.5 5.5V3.5z"/><path d="M14.5 3.5a3.5 3.5 0 0 1 3.4 4.3 3.5 3.5 0 0 1 1.1 6.7 3.5 3.5 0 0 1-4.5 5.5V3.5z"/></svg></span><span class="bt"><b>Critical &amp; Creative Thinking</b><span>Lecture 1–8 · Midterm MCQ · Section 5+6</span></span></a>
+  <nav class="subj" aria-label="Môn học"><a href="#ban-do" data-subj="fin"><span class="sk">FIN</span><span class="full">FinAcc</span></a><a href="#cct" class="on" aria-current="page" data-subj="cct"><span class="sk">CCT</span><span class="full">Critical Thinking</span></a></nav>
+  <div class="top-r"><span class="pill" id="cct-pill-bank"></span><button type="button" class="icon-b" id="cct-theme-b" aria-label="Giao diện sáng/tối" title="Giao diện"></button></div>
+</header>
+</div>
+
+<div class="shell">
+<nav class="nav" id="cct-nav" aria-label="Mục lục CCT">
+  <a href="#cct"><span class="k">MAP</span><span class="lbl">Tổng quan &amp; cheat sheet</span></a>
+  <span class="grp">Thi</span>
+  <a href="#cct-thi-thu"><span class="k">MOCK</span><span class="lbl">Thi thử 50 câu</span></a>
+  <a href="#cct-lich-su"><span class="k">REV</span><span class="lbl">Lịch sử làm bài</span></a>
+  <span class="grp">Bài giảng</span>
+  <a href="#cct-l1"><span class="k">L1</span><span class="lbl">Introduction to CT</span></a>
+  <a href="#cct-l2"><span class="k">L2</span><span class="lbl">Deductive arguments</span></a>
+  <a href="#cct-l3"><span class="k">L3</span><span class="lbl">Inductive arguments</span></a>
+  <a href="#cct-l4"><span class="k">L4</span><span class="lbl">Causal inference</span></a>
+  <a href="#cct-l5"><span class="k">L5</span><span class="lbl">Probability &amp; frequency</span></a>
+  <a href="#cct-l6"><span class="k">L6</span><span class="lbl">Trust and the media</span></a>
+  <a href="#cct-l7"><span class="k">L7</span><span class="lbl">Trust and the sciences</span></a>
+  <a href="#cct-l8"><span class="k">L8</span><span class="lbl">Rhetoric</span></a>
+  <div class="nav-foot">
+    <div class="nav-foot-card">
+      <div class="nf-top"><span class="lab">Điểm cao nhất</span><span class="mono" id="cct-nf-best">—</span></div>
+      <span class="bar"><i id="cct-nf-bar" style="width:0%"></i></span>
+      <div class="nf-meta" id="cct-nf-meta"></div>
+      <button type="button" class="btn pri" data-quick>+ Thi thử 50 câu · 60′</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- ======================= OVERVIEW ======================= -->
+<section class="sheet" data-cview="cct">
+  <div class="c-resume" data-resume-bar><b>⏸ Bài làm dở</b><span>Bạn có một bài thi chưa nộp.</span><button type="button" class="btn pri" data-resume>Làm tiếp</button><button type="button" class="btn" data-discard>Bỏ bài này</button></div>
+  <p class="eyebrow"><span class="tag">Bản đồ</span>Tóm tắt slide Lecture 1–8</p>
+  <h1>Tám bài giảng, một nguyên tắc</h1>
+  <div class="core"><span class="lab">Cốt lõi</span><p>Chỉ tin một điều <b>đến mức bằng chứng cho phép</b>. Mọi bài giảng đều là công cụ để đo xem tiền đề hỗ trợ kết luận đến đâu: chắc chắn (suy diễn), có khả năng (quy nạp, xác suất, nhân quả), hay chỉ là thuyết phục bề ngoài (rhetoric).</p></div>
+
+  <div class="mid-cta"><div style="flex:1 1 260px"><b style="font-family:var(--f-display);font-size:1.15rem">Thi giữa kỳ · 50 câu MCQ</b><p style="margin:.3rem 0 0;font-size:.93rem">Đề thật có 50 câu. Thi thử ở đây rút ngẫu nhiên từ ngân hàng <b data-bank-n></b> câu, chia đều 8 chủ đề, xáo đáp án, có giải thích sau khi nộp.</p></div><div class="fc-actions"><button type="button" class="btn pri" data-quick>Thi thử 50 câu ngay</button><a class="btn" href="#cct-thi-thu" style="text-decoration:none">Tùy chỉnh bài thi</a></div></div>
+
+  <h2 id="cct-tq-cach">Cách dùng trang này</h2>
+  <ol class="steps">
+    <li><span class="k">01</span><b>Đọc phần cốt lõi</b><span class="t">Mỗi bài mở đầu bằng 1–2 câu ý chính. Nắm câu đó trước khi đọc chi tiết.</span></li>
+    <li><span class="k">02</span><b>Nhớ các ô vàng &amp; bẫy</b><span class="t">Ô vàng là quy tắc cần thuộc; mục “Bẫy hay gặp” là chỗ đề thường gài.</span></li>
+    <li><span class="k">03</span><b>Luyện rồi thi thử</b><span class="t">Luyện 10 câu sau mỗi bài; trước hôm thi làm vài lượt 50 câu có tính giờ.</span></li>
+  </ol>
+
+  <h2 id="cct-tq-bai">Từng bài</h2>
+  <div class="chgrid" id="cct-cgrid"></div>
+
+  <h2 id="cct-tq-cheat">Cheat sheet · nhìn 5 phút trước giờ thi</h2>
+  <div class="c-two">
+    <div><span class="lab">Suy diễn</span><p><b>Valid</b>: tiền đề đúng ⇒ kết luận <i>phải</i> đúng.<br><b>Sound</b> = valid + tiền đề đúng.<br><b>Transmissive</b>: lý do tin tiền đề truyền sang kết luận.</p></div>
+    <div><span class="lab">Cấu trúc lập luận</span><p><b>Linked</b>: 1 tiền đề sai ⇒ <i>undercut</i>.<br><b>Independent</b>: 1 tiền đề sai ⇒ chỉ <i>weakened</i>.</p></div>
+    <div><span class="lab">Quy nạp</span><p>Statistical syllogism: chung → cá thể (dùng <b>reference class hẹp nhất</b>).<br>Generalization: mẫu → tổng thể (đủ lớn + đại diện).</p></div>
+    <div><span class="lab">Nhân quả</span><p>Difference · Agreement · Concomitant variation.<br>Thay thế “A gây B”: chance · structural · B→A · C gây cả hai.</p></div>
+  </div>
+  <div class="scroll"><table class="data">
+    <tr><th>Quy tắc xác suất</th><th>Công thức</th></tr>
+    <tr><td>Axiom 1</td><td><code>0 ≤ Prob(p) ≤ 1</code></td></tr>
+    <tr><td>Axiom 2</td><td>p tất yếu logic ⇒ <code>Prob(p) = 1</code> (không có chiều ngược lại)</td></tr>
+    <tr><td>Axiom 3 (p, q loại trừ)</td><td><code>Prob(p or q) = Prob(p) + Prob(q)</code></td></tr>
+    <tr><td>General Disjunction</td><td><code>Prob(p or q) = Prob(p) + Prob(q) − Prob(p &amp; q)</code></td></tr>
+    <tr><td>General Conjunction</td><td><code>Prob(p &amp; q) = Prob(q) × Prob(p|q)</code></td></tr>
+    <tr><td>Negation</td><td><code>Prob(not-p) = 1 − Prob(p)</code></td></tr>
+    <tr><td>Conditional</td><td><code>Prob(p|q) = Prob(p &amp; q) / Prob(q)</code></td></tr>
+    <tr><td>Bayes</td><td><code>Prob(h|e) = Prob(h) × Prob(e|h) / Prob(e)</code><br><span class="muted" style="font-size:.85rem">posterior = prior × likelihood / expectedness</span></td></tr>
+    <tr><td>p-value</td><td><code>Prob(data ≥ quan sát | h0)</code> — KHÔNG phải Prob(h đúng)</td></tr>
+  </table></div>
+  <div class="anchor"><span class="lab">Con số cần nhớ</span><p>Disease X ≈ <b>1/5001</b> · Flight delay <b>23%</b> · HIV low-risk ≈ <b>50%</b> · Amgen <b>6/53 ≈ 11%</b> tái lập · 2 đội cùng dương tính giả <b>0,05² = 0,0025</b> · Wason chỉ <b>~10%</b> làm đúng.</p></div>
+  <div class="traps"><span class="stamp">Bẫy kinh điển</span><ul>
+    <li>Valid không có nghĩa là kết luận đúng; sound mới bảo đảm.</li>
+    <li>Argument from authority <b>không tự động</b> là ngụy biện.</li>
+    <li>Ad hominem có thể hợp lý khi đánh giá <b>lời chứng</b> (không phải lập luận).</li>
+    <li>Epistemic bubble = <b>bỏ sót</b> tiếng nói khác; echo chamber = <b>chủ động làm mất uy tín</b>.</li>
+    <li>p = 0,05 không có nghĩa “95% giả thuyết đúng” (base rate fallacy).</li>
+  </ul></div>
+</section>
+
+<!-- ======================= L1 ======================= -->
+<section class="sheet" data-cview="cct-l1" hidden>
+  <p class="eyebrow"><span class="tag">L1</span>Lecture 1 · New Critical Thinking ch.1 · Concise Guide chs. 1 &amp; 8</p>
+  <h1>Introduction to Critical Thinking</h1>
+  <div class="core"><span class="lab">Cốt lõi</span><p>Trực giác (System 1) nhanh nhưng hay sai; critical thinking dạy các quy trình có ý thức (System 2) để niềm tin dựa trên <b>bằng chứng</b> chứ không phải cảm xúc hay thiên kiến.</p></div>
+  <ul class="lo"><li><a href="#cct-l1-1"><b>1.1</b>Hai câu đố</a></li><li><a href="#cct-l1-2"><b>1.2</b>Dual process</a></li><li><a href="#cct-l1-3"><b>1.3</b>Belief &amp; evidence</a></li><li><a href="#cct-l1-4"><b>1.4</b>Cognitive biases</a></li><li><a href="#cct-l1-5"><b>1.5</b>Arguments</a></li></ul>
+
+  <h2 id="cct-l1-1"><span class="sec">1.1</span>Hai câu đố mở đầu</h2>
+  <p><b>Puzzle 1 – Disease X:</b> 1/100.000 người mắc; 100% người bệnh có đốm xanh; 5% người không bệnh cũng có đốm. Trong 100.000 người: 1 bệnh + ~5.000 không bệnh có đốm ⇒ có đốm thì xác suất bệnh chỉ <b>≈ 1/5001 (~0,02%)</b>.</p>
+  <p><b>Puzzle 2 – Wason Selection Task</b> (Peter Wason, 1966): “Nếu một mặt là số chẵn thì mặt kia màu đỏ”. Chỉ lật <b>thẻ số chẵn</b> và <b>thẻ không đỏ</b>. Không lật số lẻ (không liên quan), không lật thẻ đỏ (mệnh đề không nói số lẻ thì không đỏ). Chỉ ~10% người làm đúng.</p>
+
+  <h2 id="cct-l1-2"><span class="sec">1.2</span>Dual Process Theory</h2>
+  <div class="c-two">
+    <div><span class="lab">System 1 · Intuitive</span><p>Nhanh, tự động, vô thức; không biết vì sao mình tin. Rất cần cho đời sống nhưng dễ dẫn sai (hai câu đố, ảo giác ô vuông A/B cùng màu).</p></div>
+    <div><span class="lab">System 2 · Conscious rule processes</span><p>Chậm, có chủ đích, tốn sức; ta ý thức được chuỗi lập luận. CT dạy kỹ thuật System 2 cho các vấn đề quan trọng.</p></div>
+  </div>
+
+  <h2 id="cct-l1-3"><span class="sec">1.3</span>Belief &amp; evidence</h2>
+  <ul>
+    <li><b>Belief</b>: tin p = cho rằng p đúng. Có lý do <b>pragmatic</b> (tin mình sẽ khỏi giúp hồi phục), nhưng <b>epistemic aim of belief is truth</b>: chỉ nên tin p nếu p có khả năng đúng.</li>
+    <li><b>Evidence</b> cho p = bất kỳ điều gì làm p <b>có khả năng đúng hơn</b>. Chỉ nguyên nhân <b>evidential</b> là lý do nhận thức tốt.</li>
+    <li><b>Cảm xúc</b> đôi khi là bằng chứng (cảm giác tội lỗi không bệnh lý). Nhưng thường là phi bằng chứng: tin người mình thích/trung thành; <b>wishful thinking</b>; niềm tin gắn với bản sắc cá nhân/nhóm.</li>
+  </ul>
+  <div class="anchor"><span class="lab">Vì sao cần quan tâm sự thật?</span><p>Muốn đạt mục tiêu thì cần niềm tin đúng về mục tiêu đó. Phân biệt nguyên nhân có/không có bằng chứng giúp <b>tự bảo vệ trước thao túng</b> (quảng cáo, cá nhân, tổ chức).</p></div>
+
+  <h2 id="cct-l1-4"><span class="sec">1.4</span>Cognitive biases</h2>
+  <div class="scroll"><table class="data">
+    <tr><th>Bias</th><th>Nghĩa</th></tr>
+    <tr><td>Social projection</td><td>Cho rằng người khác giống mình</td></tr>
+    <tr><td>False consensus</td><td>Đánh giá quá cao mức người khác chia sẻ ý kiến của mình</td></tr>
+    <tr><td>Bias blind spot</td><td>Tin rằng chủ yếu người khác mới bị thiên kiến</td></tr>
+    <tr><td>Self-serving bias</td><td>Thành công do mình, thất bại do hoàn cảnh</td></tr>
+    <tr><td>In-group bias</td><td>Nhìn nhóm mình thuận lợi hơn nhóm khác</td></tr>
+    <tr><td>Confirmation bias</td><td>(1) <b>Tìm</b>, (2) <b>chú ý</b>, (3) <b>cân nặng hơn</b> bằng chứng ủng hộ điều đã tin. Ảnh hưởng tất cả — kể cả bạn.</td></tr>
+  </table></div>
+
+  <h2 id="cct-l1-5"><span class="sec">1.5</span>Arguments</h2>
+  <div class="anchor"><span class="lab">Định nghĩa</span><p><b>Argument</b> = tập mệnh đề gồm một hay nhiều <b>premises</b> và một <b>conclusion</b>. Conclusion: điều muốn xác lập. Premises: mệnh đề đưa ra làm bằng chứng. Không phải “cãi nhau”.</p></div>
+  <p><b>Argument vs Explanation:</b> lập luận đưa tiền đề làm bằng chứng cho kết luận; giải thích coi điều được giải thích đã đúng và nói <i>vì sao</i> nó đúng.</p>
+  <div class="c-arg">Argument:    “Minh will take CT. He needs CT or Logic, and he won't take Logic.”
+Explanation: “I'm taking CT. I need CT or Logic and I don't plan to take Logic.”</div>
+  <p><b>Standard form</b> (P1, P2… → C) là bước đầu để đánh giá lập luận. <b>Argument map</b> cho thấy bằng chứng “chảy” từ tiền đề lên kết luận.</p>
+  <div class="c-two">
+    <div><span class="lab">Linked-premise</span><p>Tiền đề chỉ hỗ trợ khi <b>đi cùng nhau</b>. Một tiền đề sai ⇒ <b>undercut</b>.</p></div>
+    <div><span class="lab">Independent-premise</span><p>Mỗi tiền đề <b>tự</b> hỗ trợ một phần. Một tiền đề sai ⇒ chỉ <b>weakened</b>.</p></div>
+  </div>
+  <div class="practice"><button type="button" class="btn pri" data-practice="1">Luyện 10 câu bài này</button></div>
+  <div class="pager"><a href="#cct">← Tổng quan</a><a href="#cct-l2">L2 · Deductive arguments →</a></div>
+</section>
+
+<!-- ======================= L2 ======================= -->
+<section class="sheet" data-cview="cct-l2" hidden>
+  <p class="eyebrow"><span class="tag">L2</span>Lecture 2 · New Critical Thinking ch.1 &amp; ch.2 §1–2 · Concise Guide ch.3</p>
+  <h1>Deductive Arguments</h1>
+  <div class="core"><span class="lab">Cốt lõi</span><p>Lập luận <b>valid</b> khi không thể có tiền đề đều đúng mà kết luận sai. Validity là về <i>hình thức</i>, không về việc tiền đề có thật sự đúng.</p></div>
+  <ul class="lo"><li><a href="#cct-l2-1"><b>2.1</b>Validity</a></li><li><a href="#cct-l2-2"><b>2.2</b>Fallacies</a></li><li><a href="#cct-l2-3"><b>2.3</b>Deductive vs non-deductive</a></li><li><a href="#cct-l2-4"><b>2.4</b>Testing validity</a></li><li><a href="#cct-l2-5"><b>2.5</b>Syllogisms &amp; Euler</a></li></ul>
+
+  <h2 id="cct-l2-1"><span class="sec">2.1</span>Deductive validity</h2>
+  <div class="anchor"><span class="lab">5 cách nói tương đương</span><p>Valid ⇔ tiền đề đúng <b>bảo đảm</b> kết luận đúng ⇔ tiền đề đúng thì kết luận <b>phải</b> đúng ⇔ <b>không thể</b> tiền đề đúng mà kết luận sai ⇔ kết luận <b>follows from</b> tiền đề ⇔ <b>truth-preserving</b>.</p></div>
+  <div class="c-arg">✗ All X have lungs. y has lungs. ∴ y is X.          invalid (y có thể thuộc loài Z)
+✓ All X have lungs. y is X.        ∴ y has lungs.   valid
+✗ If rain → ground wet. Ground wet. ∴ Rain.        invalid (vòi tưới) dù làm tăng xác suất
+✓ Every tiger is a lizard. Every lizard flies. ∴ Every tiger flies.   valid nhưng unsound</div>
+  <div class="scroll"><table class="data">
+    <tr><th>Valid</th><th>Sound</th><th>Transmissive</th></tr>
+    <tr><td>Tiền đề đúng ⇒ kết luận chắc chắn đúng</td><td>Valid <b>và</b> tiền đề đúng ⇒ kết luận không thể sai</td><td>Warrant truyền từ tiền đề sang kết luận</td></tr>
+  </table></div>
+  <div class="traps"><span class="stamp">Bẫy</span><ul>
+    <li>Có thể: valid + kết luận sai (khi tiền đề sai) · invalid + mọi thứ đều đúng · valid + tiền đề sai + kết luận đúng.</li>
+    <li><b>Không thể</b>: sound + kết luận sai.</li>
+  </ul></div>
+
+  <h2 id="cct-l2-2"><span class="sec">2.2</span>Deductive fallacies</h2>
+  <ul>
+    <li><b>Equivocation</b>: một từ hai nghĩa — “Taylor Swift is a star; stars are spheres of hot gas…”. Dạng tinh vi: trách nhiệm <i>nhân quả</i> vs trách nhiệm <i>đạo đức</i>.</li>
+    <li><b>Transmission failure</b>: “Earth is not flat ∴ Earth is not flat” — valid, sound nhưng tồi vì muốn có warrant cho tiền đề đã cần warrant cho kết luận. Có thể xảy ra cả khi tiền đề ≠ kết luận: “I perceive a real room ∴ I am not in a simulation”.</li>
+  </ul>
+
+  <h2 id="cct-l2-3"><span class="sec">2.3</span>Deductive vs non-deductive</h2>
+  <p>Inductive, abductive, analogical: tiền đề làm kết luận <b>có khả năng hơn</b>, không bảo đảm. Chúng <b>có thể bị đánh bại</b> bởi bằng chứng mới mà không phủ nhận tiền đề nào: “Simba is a cat ∴ has hair” — thêm “Simba is a sphynx” thì thành tồi.</p>
+
+  <h2 id="cct-l2-4"><span class="sec">2.4</span>Testing validity</h2>
+  <ul>
+    <li><b>Church’s Theorem</b> (Alonzo Church): không có thuật toán chung để kiểm tra validity (predicate logic is undecidable).</li>
+    <li><b>Counterexample</b>: kịch bản <b>có thể hình dung/nhất quán</b> trong đó tiền đề đúng, kết luận sai. Không cần thật, không cần hợp lý. Một phản ví dụ ⇒ invalid.</li>
+  </ul>
+
+  <h2 id="cct-l2-5"><span class="sec">2.5</span>Syllogisms &amp; Euler diagrams</h2>
+  <p>Syllogism (Aristotle): 2 tiền đề, dùng <i>some / all / none</i>. Euler: “All A are B” = A nằm trong B · “Some A are B” = A giao B · “No A are B” = tách rời. Valid ⇔ <b>không có cách vẽ nào</b> làm tiền đề đúng mà kết luận sai.</p>
+  <div class="scroll"><table class="data">
+    <tr><th>Dạng</th><th>Kết quả</th></tr>
+    <tr><td>Some A are B · All B are C ∴ Some A are C</td><td class="dr">✓ Valid</td></tr>
+    <tr><td>All A are B · All B are C ∴ All A are C</td><td class="dr">✓ Valid</td></tr>
+    <tr><td>No A are B · Some C are A ∴ Some C are not B <span class="muted">(no test is fun…)</span></td><td class="dr">✓ Valid</td></tr>
+    <tr><td>a is A · All A are B ∴ a is B <span class="muted">(Socrates)</span></td><td class="dr">✓ Valid</td></tr>
+    <tr><td>Some A are B · Some B are C ∴ Some A are C</td><td class="cr">✗ Invalid</td></tr>
+    <tr><td>All A are B · Some B are C ∴ Some A are C <span class="muted">(philosophers/introverts/shy)</span></td><td class="cr">✗ Invalid</td></tr>
+    <tr><td>All A are B · All C are B ∴ All A are C</td><td class="cr">✗ Invalid</td></tr>
+  </table></div>
+  <div class="anchor"><span class="lab">Deduction test · Barber paradox</span><p>Thợ cạo cạo cho “tất cả và chỉ những người không tự cạo”. Tự cạo ⇒ không được cạo; không tự cạo ⇒ phải cạo. Mâu thuẫn ⇒ người thợ như vậy <b>không thể tồn tại</b>.</p></div>
+  <div class="practice"><button type="button" class="btn pri" data-practice="2">Luyện 10 câu bài này</button></div>
+  <div class="pager"><a href="#cct-l1">← L1 · Introduction</a><a href="#cct-l3">L3 · Inductive arguments →</a></div>
+</section>
+
+<!-- ======================= L3 ======================= -->
+<section class="sheet" data-cview="cct-l3" hidden>
+  <p class="eyebrow"><span class="tag">L3</span>Lecture 3 · New Critical Thinking ch.5 · Concise Guide chs. 4 &amp; 7</p>
+  <h1>Inductive Arguments</h1>
+  <div class="core"><span class="lab">Cốt lõi</span><p>Quy nạp làm kết luận <b>có khả năng hơn</b>, không chắc chắn. Sức mạnh phụ thuộc vào lớp tham chiếu, cỡ và độ đại diện của mẫu, mức tương đồng có liên quan, và chất lượng lời giải thích.</p></div>
+  <ul class="lo"><li><a href="#cct-l3-1"><b>3.1</b>Statistical syllogism</a></li><li><a href="#cct-l3-2"><b>3.2</b>Generalization</a></li><li><a href="#cct-l3-3"><b>3.3</b>Analogy</a></li><li><a href="#cct-l3-4"><b>3.4</b>Abduction</a></li></ul>
+
+  <h2 id="cct-l3-1"><span class="sec">3.1</span>Statistical syllogism · chung → cá thể</h2>
+  <div class="c-arg">P1) n% (most) of As are Bs        A = reference class
+P2) x is an A                      B = attribute class
+C) Therefore, x is a B</div>
+  <p>n càng cao càng mạnh; n = 100% ⇒ thành <b>suy diễn</b>. Khi có lớp cạnh tranh (cat vs sphynx):</p>
+  <div class="anchor"><span class="big">Luôn dùng reference class hẹp nhất mà ta có thông tin dự đoán.</span></div>
+
+  <h2 id="cct-l3-2"><span class="sec">3.2</span>Inductive generalization · mẫu → tổng thể</h2>
+  <div class="c-arg">P1) n% of sampled As are Bs   (5% muỗi được lấy mẫu mang sốt xuất huyết)
+C) Therefore, n% of As are Bs</div>
+  <div class="scroll"><table class="data">
+    <tr><th>Tiêu chí</th><th>Vi phạm</th></tr>
+    <tr><td>Mẫu <b>đủ lớn</b> để kết quả khó do ngẫu nhiên (không có con số cố định, cần kiến thức nền)</td><td><b>Hasty generalization</b>: 1 chiếc tất đen ⇒ mọi tất đều đen</td></tr>
+    <tr><td>Mẫu <b>đại diện</b>: đa dạng, lấy từ nhiều nhóm con hoặc ngẫu nhiên</td><td><b>Selection bias</b>: khảo sát CLB golf ⇒ mọi người mê golf</td></tr>
+  </table></div>
+  <p><b>Availability heuristic</b> (System 1): khái quát từ ví dụ dễ nhớ ra. Từ bắt đầu bằng R vs R ở vị trí thứ 3 → đáp án đúng là <b>thứ 3</b>. Lấy trải nghiệm bản thân làm mẫu ⇒ mẫu nhỏ + thiên lệch (cụ bà hút thuốc sống 102 tuổi).</p>
+  <p><b>Ví dụ Anchorage</b>: 5.000 người nuôi thú ở Anchorage, Alaska — mẫu đủ lớn nhưng chỉ một thành phố đặc thù ⇒ nghi ngờ tính đại diện.</p>
+  <p><b>Underdetermination of theory by data</b>: hai lý thuyết không tương thích cùng khớp dữ liệu (nhiều nhất một cái đúng).</p>
+
+  <h2 id="cct-l3-3"><span class="sec">3.3</span>Arguments from analogy</h2>
+  <div class="c-arg">P1) x and y are similar in certain respects.
+P2) x has feature F.
+C) Therefore, y has F.      (bison ↔ pachycephalosaurus; dolphins ↔ whales)</div>
+  <ul>
+    <li>Analogous ⇔ tương tự về <b>cấu trúc</b>, không chỉ bề ngoài, ở những khía cạnh <b>liên quan</b>. Không có thuật toán.</li>
+    <li><b>Không cần mẫu lớn</b> (khác generalization). Ứng dụng: thử thuốc trên chuột; <b>legal precedent</b>.</li>
+    <li>Marijuana vs fast food/thuốc lá/rượu (gây nghiện, hại sức khỏe — liên quan đến lý do cấm) <b>mạnh hơn</b> guns vs búa/cờ lê (kim loại, ~2kg — không liên quan).</li>
+  </ul>
+
+  <h2 id="cct-l3-4"><span class="sec">3.4</span>Abduction · inference to the best explanation</h2>
+  <div class="c-arg">P1) Claims Q, R, S… are all true.     (cửa vỡ, mất laptop, ngăn kéo bừa bộn)
+P2) The best explanation for P1 is X.  (bị trộm)
+C) Therefore, X is true.</div>
+  <ol>
+    <li>Giải thích <b>vì sao</b> các dữ kiện đúng.</li>
+    <li><b>Kéo theo</b> hoặc ít nhất <b>tăng xác suất</b> của dữ kiện.</li>
+    <li>Có <b>tính hợp lý độc lập</b>.</li>
+    <li><b>Đơn giản</b> nhất có thể — <b>Ockham’s Razor</b>.</li>
+    <li>Phải <b>rõ ràng là tốt nhất</b>; có đối thủ ngang bằng ⇒ không có lý do chọn.</li>
+  </ol>
+  <div class="practice"><button type="button" class="btn pri" data-practice="3">Luyện 10 câu bài này</button></div>
+  <div class="pager"><a href="#cct-l2">← L2 · Deduction</a><a href="#cct-l4">L4 · Causal inference →</a></div>
+</section>
+
+<!-- ======================= L4 ======================= -->
+<section class="sheet" data-cview="cct-l4" hidden>
+  <p class="eyebrow"><span class="tag">L4</span>Lecture 4 · New Critical Thinking ch.6 · Concise Guide chs. 4 &amp; 7</p>
+  <h1>Causal Inference</h1>
+  <div class="core"><span class="lab">Cốt lõi</span><p>Tương quan không phải nhân quả. Nguyên nhân là <b>difference-maker</b>; muốn có bằng chứng nhân quả phải loại trừ các <b>confound</b> bằng so sánh và thí nghiệm có kiểm soát.</p></div>
+  <ul class="lo"><li><a href="#cct-l4-1"><b>4.1</b>Causation</a></li><li><a href="#cct-l4-2"><b>4.2</b>Alternatives</a></li><li><a href="#cct-l4-3"><b>4.3</b>Mill’s methods</a></li><li><a href="#cct-l4-4"><b>4.4</b>Controls</a></li><li><a href="#cct-l4-5"><b>4.5</b>Evidence ladder</a></li></ul>
+
+  <h2 id="cct-l4-1"><span class="sec">4.1</span>Causation</h2>
+  <ul>
+    <li>Biết “As thường là Bs” không cho biết A <i>gây ra</i> B (năng lượng ↔ GDP; mạng xã hội ↔ sức khỏe tâm thần).</li>
+    <li><b>Subjunctive</b>: “If it <i>were</i> A, it <i>would be</i> B”. <b>Counterfactual</b>: “If it <i>had been</i> A, it <i>would have been</i> B”.</li>
+    <li>Nguyên nhân ta nói tới thường <b>không phải nguyên nhân toàn phần</b> (que diêm cháy cần cả oxy).</li>
+    <li>Nhiều câu nhân quả không dùng từ “cause”: <i>prevented, killed, fed, improved, ruined</i>.</li>
+    <li><b>Particular</b> (đánh rơi bình này làm nó vỡ) vs <b>general</b> (hút thuốc gây ung thư).</li>
+  </ul>
+
+  <h2 id="cct-l4-2"><span class="sec">4.2</span>Bốn khả năng khác khi A tương quan với B</h2>
+  <div class="c-two">
+    <div><span class="lab">① Chance · ② Structural</span><p>Ngẫu nhiên; hoặc giải thích cấu trúc phi nhân quả — phụ nữ IQ rất cao thường cưới người IQ thấp hơn vì với IQ ≥ 145, ≥ 99,9% dân số thấp hơn.</p></div>
+    <div><span class="lab">③ B → A · ④ Third factor C</span><p>Đảo chiều nhân quả; hoặc một yếu tố C gây ra cả A và B.</p></div>
+  </div>
+  <p><b>Post hoc ergo propter hoc</b>: cho rằng A gây B <i>chỉ vì</i> A tương quan với B. <b>Hume</b>: ta không tri giác được nhân quả, chỉ thấy sự kiện này tiếp nối sự kiện kia (bi-a). Giải pháp: những <b>mẫu tương quan đặc thù</b> là bằng chứng nhân quả.</p>
+
+  <h2 id="cct-l4-3"><span class="sec">4.3</span>Ba phương pháp · ví dụ dairy → triệu chứng</h2>
+  <div class="scroll"><table class="data">
+    <tr><th>Method</th><th>Làm gì</th></tr>
+    <tr><td>Difference</td><td>So sánh trường hợp có B với không có B; nếu A là điểm khác biệt ⇒ bằng chứng A gây B</td></tr>
+    <tr><td>Agreement</td><td>So sánh nhiều trường hợp có B; nếu tất cả/nhiều cái có chung A ⇒ bằng chứng</td></tr>
+    <tr><td>Concomitant variation</td><td>Thay đổi lượng A, xem lượng B có biến thiên theo</td></tr>
+  </table></div>
+  <div class="anchor"><span class="lab">Confounding variable</span><p>Yếu tố C tương quan với A hoặc B và có thể là nguyên nhân thật của B. Cỡ giày ↔ khả năng đọc ⇒ confound là <b>tuổi</b>.</p></div>
+
+  <h2 id="cct-l4-4"><span class="sec">4.4</span>Thí nghiệm có kiểm soát</h2>
+  <p>Ví dụ cây: <b>Independent variable A</b> = lượng ánh sáng · <b>Dependent variable B</b> = chiều cao cây · <b>Control variables</b> = loài, nước, đất, nhiệt độ, chậu.</p>
+  <ul>
+    <li><b>Experimental group</b> vs <b>control group</b>.</li>
+    <li><b>Random assignment</b> chống selection bias. Không ngẫu nhiên được ⇒ so sánh <b>like-for-like</b>.</li>
+    <li><b>Placebo effect</b> ⇒ <b>single-blind</b> + placebo control.</li>
+    <li>Người thực nghiệm có thể diễn giải/ảnh hưởng ⇒ <b>double-blind</b>.</li>
+    <li>Chỉ kiểm soát được confound mình <b>nghĩ ra</b> ⇒ cần trí tưởng tượng, tư duy sáng tạo.</li>
+  </ul>
+
+  <h2 id="cct-l4-5"><span class="sec">4.5</span>Thang bằng chứng nhân quả</h2>
+  <div class="scroll"><table class="data">
+    <tr><th>Mức</th><th>Loại bằng chứng</th></tr>
+    <tr><td>Very weak</td><td>Anecdotal correlation</td></tr>
+    <tr><td>Weak</td><td>Study without controls (dữ liệu lớn, cẩn thận)</td></tr>
+    <tr><td>Modest</td><td>Study with some controls</td></tr>
+    <tr><td>Stronger</td><td>Random assignment + placebo + double-blind</td></tr>
+  </table></div>
+  <div class="practice"><button type="button" class="btn pri" data-practice="4">Luyện 10 câu bài này</button></div>
+  <div class="pager"><a href="#cct-l3">← L3 · Induction</a><a href="#cct-l5">L5 · Probability →</a></div>
+</section>
+
+<!-- ======================= L5 ======================= -->
+<section class="sheet" data-cview="cct-l5" hidden>
+  <p class="eyebrow"><span class="tag">L5</span>Lecture 5 · New Critical Thinking ch.7 · Concise Guide chs. 4 &amp; 7</p>
+  <h1>Probability and Frequency</h1>
+  <div class="core"><span class="lab">Cốt lõi</span><p>Trực giác xác suất bị representativeness và <b>base rate neglect</b> đánh lừa. Cây tần suất, các tiên đề xác suất và <b>Bayes</b> là công cụ System 2 để tính đúng.</p></div>
+  <ul class="lo"><li><a href="#cct-l5-1"><b>5.1</b>Heuristics</a></li><li><a href="#cct-l5-2"><b>5.2</b>Frequency trees</a></li><li><a href="#cct-l5-3"><b>5.3</b>Calculus</a></li><li><a href="#cct-l5-4"><b>5.4</b>Bayes</a></li></ul>
+
+  <h2 id="cct-l5-1"><span class="sec">5.1</span>Representativeness &amp; base rates</h2>
+  <ul>
+    <li><b>Lottery</b>: 1,2,3,4,5,6 và 12,50,6,4,32,47 <b>bằng nhau</b>.</li>
+    <li><b>Gambler’s fallacy</b>: đỏ 10 lần ⇒ “sắp ra đen” — sai, các lần quay độc lập.</li>
+    <li><b>Conjunction fallacy</b>: “nam giới thành viên băng đảng” không thể có xác suất cao hơn “nam giới”.</li>
+    <li><b>Base rate neglect</b>: bỏ qua tỉ lệ nền/prior; System 1 nhầm tỉ lệ dương tính giả với xác suất không bị bệnh khi dương tính.</li>
+  </ul>
+
+  <h2 id="cct-l5-2"><span class="sec">5.2</span>Frequency trees</h2>
+  <div class="c-arg">Flight: 100 ngày → 20 mưa → 15 trễ (75%)  |  80 không mưa → 8 trễ (10%)
+        ⇒ Prob(delay) = (15 + 8)/100 = 23%
+
+HIV low-risk: 10.000 người → 1 HIV → ~1 dương tính (99,9%)
+                          → 9.999 không → ~1 dương tính giả (0,01%)
+        ⇒ dương tính ⇒ ≈ 1/2 ≈ 50% có HIV</div>
+  <div class="anchor"><span class="lab">Cần đủ 3 con số</span><p>Muốn biết Prob(bệnh | dương tính): <b>base rate</b>, <b>false positive rate</b>, <b>false negative rate</b>. False positive = dương tính khi không có; false negative = âm tính khi có.</p></div>
+
+  <h2 id="cct-l5-3"><span class="sec">5.3</span>Probability calculus</h2>
+  <div class="scroll"><table class="data">
+    <tr><th>Quy tắc</th><th>Công thức</th><th>Ghi chú</th></tr>
+    <tr><td>Axiom 1</td><td><code>0 ≤ P(p) ≤ 1</code></td><td>0: không thể đúng; 1: không thể sai</td></tr>
+    <tr><td>Axiom 2</td><td>tất yếu logic ⇒ 1</td><td>Ngược lại không đúng</td></tr>
+    <tr><td>Axiom 3</td><td><code>P(p or q) = P(p)+P(q)</code></td><td>Chỉ khi <b>loại trừ</b> (mưa 0,7 + gió 0,6 ≠ 1,3)</td></tr>
+    <tr><td>Disjunction</td><td><code>P(p)+P(q)−P(p&amp;q)</code></td><td>Tránh đếm trùng</td></tr>
+    <tr><td>Conjunction</td><td><code>P(q)×P(p|q)</code></td><td></td></tr>
+    <tr><td>Negation</td><td><code>1−P(p)</code></td><td>P(not-p &amp; not-q) = 1 − P(p or q)</td></tr>
+    <tr><td>Conditional</td><td><code>P(p&amp;q)/P(q)</code></td><td>Tỉ lệ các trường hợp q cũng là p</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:.9rem">Bài tập trên lớp: 0,4 ⇒ 0,6 · 0,2×0,4 = 0,08 · 0,3+0,3−0 = 0,6 · 0,6+0,6−0,3 = 0,9 · P(q)=0 ⇒ 0 · P(p or q)=0,7 ⇒ 0,3 · P(p|q)=0 ⇒ 0.</p>
+
+  <h2 id="cct-l5-4"><span class="sec">5.4</span>Bayes’ Theorem</h2>
+  <div class="anchor"><span class="big">Prob(h|e) = Prob(h) × Prob(e|h) / Prob(e)</span><p><b>Posterior</b> = <b>prior</b> × <b>likelihood</b> / <b>expectedness</b> (xác suất của e dù h đúng hay sai).</p></div>
+  <ul>
+    <li>Prior cao ⇒ posterior cao. e càng có khả năng khi h đúng ⇒ e càng mạnh. e càng được dự đoán trước ⇒ e càng yếu.</li>
+    <li><b>Metaphysical probability</b>: khách quan (tần suất). <b>Epistemic probability</b>: tùy bằng chứng một người có.</li>
+    <li><b>Palm reader</b> đoán bạn qua môn: expectedness cao ⇒ bằng chứng rất yếu.</li>
+    <li>Không biết prior ⇒ <b>suspend judgement</b>.</li>
+    <li>Cây tần suất ↔ Bayes: base rate = prior (0,0001); 99,9% = likelihood; 0,01% = Prob(e | not-h).</li>
+  </ul>
+  <div class="practice"><button type="button" class="btn pri" data-practice="5">Luyện 10 câu bài này</button></div>
+  <div class="pager"><a href="#cct-l4">← L4 · Causation</a><a href="#cct-l6">L6 · Trust and the media →</a></div>
+</section>
+
+<!-- ======================= L6 ======================= -->
+<section class="sheet" data-cview="cct-l6" hidden>
+  <p class="eyebrow"><span class="tag">L6</span>Lecture 7 (slide) · New Critical Thinking ch.9</p>
+  <h1>Trust and the Media</h1>
+  <div class="core"><span class="lab">Cốt lõi</span><p>Phần lớn tri thức đến từ <b>lời chứng</b>. Tin ai đó là hợp lý khi họ vừa <b>có năng lực</b> vừa <b>chân thành</b> — và có những dấu hiệu để đánh giá điều này ngay cả khi ta không phải chuyên gia.</p></div>
+  <ul class="lo"><li><a href="#cct-l6-1"><b>6.1</b>Testimony</a></li><li><a href="#cct-l6-2"><b>6.2</b>Fallacies?</a></li><li><a href="#cct-l6-3"><b>6.3</b>Novice/expert</a></li><li><a href="#cct-l6-4"><b>6.4</b>Technology</a></li></ul>
+
+  <h2 id="cct-l6-1"><span class="sec">6.1</span>Testimony &amp; trustworthiness</h2>
+  <p>Ba nguồn tri thức: <b>perception/experience</b>, <b>reflection</b>, <b>testimony</b>. Nhiều điều chỉ biết qua lời chứng: chẩn đoán y khoa, sách giáo khoa, tin tức, <b>tên và ngày sinh của bạn</b>.</p>
+  <div class="anchor"><span class="big">Trustworthy ⇔ competent + sincere</span><p>Competent nhưng insincere ⇒ nói sai dù biết sự thật. Sincere nhưng incompetent ⇒ tưởng nói thật nhưng khả năng đúng thấp.</p></div>
+  <div class="c-two">
+    <div><span class="lab">Kém competent khi</span><p>Nói ngoài lĩnh vực · cẩu thả · dùng heuristic không đáng tin · suy luận thiên lệch · epistemic vices (cả tin, kiêu ngạo).</p></div>
+    <div><span class="lab">Kém sincere khi</span><p>Nghĩ thoát được khi nói sai · mất nhiều nếu nói thật (việc làm, tiền, tự do…) · được nhiều nếu nói sai (tiền, uy tín, sự chú ý).</p></div>
+  </div>
+
+  <h2 id="cct-l6-2"><span class="sec">6.2</span>“Fallacies?”</h2>
+  <p><b>Argument from authority</b>: Wikipedia gọi là ngụy biện — bài giảng cho rằng điều này <b>gây hiểu lầm nghiêm trọng</b>. Có thể viết lại thành:</p>
+  <div class="c-arg">Statistical syllogism:                     Abduction:
+P1) Most of what x says about S is true.    P1) x says that p.
+P2) p is part of subject S.                 P2) Part of the best explanation
+P3) x says that p.                              for P1 is that p is true.
+C) Therefore, p.                            C) Therefore, p.</div>
+  <p>Tính <b>có thể sai</b> không làm mất tri thức (ngoài toán học, hầu hết tri thức đều có thể sai). Vấn đề là lời viện dẫn có hợp lý hay không.</p>
+  <p><b>Ad hominem</b>: tấn công người đưa ra <i>lập luận</i> thay vì lập luận ⇒ ngụy biện. Nhưng khi đánh giá <i>lời chứng</i>, đặc điểm người nói là liên quan (kẻ nói dối kinh niên).</p>
+  <p class="muted" style="font-size:.9rem">Bản slide McNabb thêm: có cần lập luận để chấp nhận lời chứng không? Đứa trẻ tin lời cha — có thể chỉ là chức năng đúng đắn của năng lực nhận thức.</p>
+
+  <h2 id="cct-l6-3"><span class="sec">6.3</span>Novice/expert problem &amp; signs of expertise</h2>
+  <div class="c-arg">P1) Trust testimony about S only if rationally believe speaker trustworthy re S.
+P2) …only if evidence they typically tell the truth about S.
+P3) …only if we can verify at least some of their claims about S.
+P4–P10) Non-experts can't verify claims about S …
+C) I cannot rationally trust someone's testimony about S.</div>
+  <ol>
+    <li><b>Track record</b> — rõ nhất, nhưng thường không kiểm tra được.</li>
+    <li><b>Being regarded as an expert</b> — dấu hiệu có thể sai.</li>
+    <li><b>Expert consensus</b> — không có đa số đáng kể ⇒ lời một chuyên gia không nên làm ta tự tin (diễn giải cơ học lượng tử).</li>
+    <li><b>Area of expertise</b> — nhà vật lý nói về ý thức; người ngoài toán/logic nói về Gödel.</li>
+    <li><b>Incentive structures</b> phi nhận thức ⇒ giảm tin.</li>
+  </ol>
+  <div class="traps"><span class="stamp">Trust no-one?</span><ul><li>Không tin khi có đủ bằng chứng cũng <b>phi lý</b> như tin khi thiếu bằng chứng. Thận trọng nhưng không hoài nghi quá mức.</li></ul></div>
+
+  <h2 id="cct-l6-4"><span class="sec">6.4</span>Technology and testimony</h2>
+  <div class="scroll"><table class="data">
+    <tr><th>Vấn đề</th><th>Nội dung</th></tr>
+    <tr><td>Gatekeeping</td><td>Mạng xã hội không có người gác cổng như peer review (không hoàn hảo nhưng là hàng rào).</td></tr>
+    <tr><td>Epistemic bubble</td><td>Tiếng nói khác bị loại <b>do bỏ sót</b> — “không nghe thấy phía kia” (C. Thi Nguyen).</td></tr>
+    <tr><td>Echo chamber</td><td>Tiếng nói khác bị <b>chủ động làm mất uy tín</b> — “không tin phía kia”.</td></tr>
+    <tr><td>Source-citation</td><td>Thông tin online thường không trích nguồn ⇒ không kiểm tra được.</td></tr>
+    <tr><td>Illusory truth effect</td><td>Tin điều được lặp lại nhiều (familiarity heuristic / processing fluency).</td></tr>
+    <tr><td>Spurious corroboration</td><td>Có vẻ nhiều nguồn độc lập nhưng thật ra cùng một gốc.</td></tr>
+    <tr><td>Deepfakes</td><td>Làm suy yếu ảnh/video/ghi âm như nguồn bằng chứng.</td></tr>
+  </table></div>
+  <div class="practice"><button type="button" class="btn pri" data-practice="6">Luyện 10 câu bài này</button></div>
+  <div class="pager"><a href="#cct-l5">← L5 · Probability</a><a href="#cct-l7">L7 · Trust and the sciences →</a></div>
+</section>
+
+<!-- ======================= L7 ======================= -->
+<section class="sheet" data-cview="cct-l7" hidden>
+  <p class="eyebrow"><span class="tag">L7</span>Lecture 8 (slide) · New Critical Thinking ch.10</p>
+  <h1>Trust and the Sciences</h1>
+  <div class="core"><span class="lab">Cốt lõi</span><p>Tin khoa học là hợp lý nhờ phương pháp, bình duyệt, tái lập, cơ cấu khuyến khích và thành tích — nhưng <b>khủng hoảng tái lập</b> và <b>p-hacking</b> cho thấy kết quả mới, chưa tái lập cần được tin ít hơn.</p></div>
+  <ul class="lo"><li><a href="#cct-l7-1"><b>7.1</b>Why trust</a></li><li><a href="#cct-l7-2"><b>7.2</b>When it goes wrong</a></li><li><a href="#cct-l7-3"><b>7.3</b>p-values</a></li><li><a href="#cct-l7-4"><b>7.4</b>Replication</a></li></ul>
+
+  <h2 id="cct-l7-1"><span class="sec">7.1</span>Vì sao tin khoa học là hợp lý</h2>
+  <ol>
+    <li><b>Scientific methodologies</b> (thí nghiệm có kiểm soát; thang bằng chứng nhân quả).</li>
+    <li><b>Peer review</b> — chuyên gia thẩm định trước khi đăng (không hoàn hảo).</li>
+    <li><b>Transparency &amp; replication</b> — mô tả chi tiết phương pháp ⇒ nhóm khác tái lập ⇒ chống gian lận và sai sót.</li>
+    <li><b>Epistemic incentive structures</b> — phát hiện mang lại uy tín; bị bác bỏ thì mất uy tín.</li>
+    <li><b>Track record</b> — Lyons &amp; Ward: thầy bói đoán đúng liên tục ⇒ không cần biết cách làm, độ tin cậy là bằng chứng.</li>
+  </ol>
+  <p>Yếu tố 2–4 làm khoa học <b>self-correcting</b>: tuyên bố sai theo thời gian bị phát hiện và rút lại.</p>
+
+  <h2 id="cct-l7-2"><span class="sec">7.2</span>Khi nào khoa học sai?</h2>
+  <div class="c-arg">Track-record argument = inductive generalization + statistical syllogism
+P1) The vast majority of observed scientific claims are true.
+C) The vast majority of scientific claims are true.
+→ P2) p is a scientific claim.  C) p is true.</div>
+  <p>Lo ngại: <b>mẫu thiên lệch</b> — Lysenkoism, phrenology, MKUltra, “Aryan science”, behaviourism, amphetamine giảm cân, Oxycontin “ít gây nghiện”, heroin trị ho, radium therapy, lobotomy.</p>
+  <p><b>Replication crisis</b>: <b>ego depletion</b>, <b>infant imitation</b>, <b>Amgen 2012</b>: 53 nghiên cứu ung thư chỉ <b>6 (11%)</b> tái lập.</p>
+  <p><b>Non-epistemic incentives</b>: tạp chí muốn trích dẫn ⇒ ưu tiên kết quả dương tính “thú vị”; nhà khoa học cần công bố để giữ hợp đồng, có tài trợ ⇒ khuếch đại dương tính giả.</p>
+
+  <h2 id="cct-l7-3"><span class="sec">7.3</span>p-values &amp; p-hacking</h2>
+  <div class="anchor"><span class="big">p-value = Prob(data at least as strong as observed | h0)</span><p>h0 (null hypothesis): A và B không có quan hệ nhân quả. Ngưỡng thường: <b>0,05</b>.</p></div>
+  <div class="traps"><span class="stamp">Bẫy</span><ul><li>“p = 0,05 ⇒ 95% h đúng” là <b>base rate fallacy</b>. Cần: (1) prior của h, (2) xác suất kết quả nếu h đúng, (3) nếu h sai. p-value chỉ cho (3).</li></ul></div>
+  <p><b>p-hacking</b>: với ngưỡng 0,05, cứ 20 thí nghiệm trên giả thuyết sai thì ~1 “có ý nghĩa”. Các dạng:</p>
+  <ul>
+    <li>Chạy lặp lại đến khi có kết quả có ý nghĩa</li>
+    <li>Thu dữ liệu đến khi đạt ý nghĩa rồi dừng (không định trước cỡ mẫu)</li>
+    <li>Đo nhiều biến, chỉ báo cáo biến có ý nghĩa</li>
+    <li>Đổi biến độc lập/phụ thuộc sau khi có dữ liệu</li>
+    <li>Loại dữ liệu bằng lý do ad hoc</li>
+  </ul>
+  <p>Theo Bayes: p-hacking <b>hạ prior</b> (thử giả thuyết tùy tiện, vd. Prob(h) = 0,01) và <b>tăng expectedness</b> (thử đến khi dương tính ⇒ Prob(e) = 1).</p>
+
+  <h2 id="cct-l7-4"><span class="sec">7.4</span>Replication (again)</h2>
+  <div class="anchor"><span class="lab">Tính nhanh</span><p>2 nhóm độc lập cùng dương tính giả: 0,05 × 0,05 = <b>0,0025</b>; 5 nhóm: 0,05⁵ ≈ 0,00000031. ⇒ Tái lập rất quan trọng; <b>khoa học đã được thiết lập được xác nhận mạnh hơn nhiều so với kết quả mới</b>.</p></div>
+  <div class="practice"><button type="button" class="btn pri" data-practice="7">Luyện 10 câu bài này</button></div>
+  <div class="pager"><a href="#cct-l6">← L6 · Media</a><a href="#cct-l8">L8 · Rhetoric →</a></div>
+</section>
+
+<!-- ======================= L8 ======================= -->
+<section class="sheet" data-cview="cct-l8" hidden>
+  <p class="eyebrow"><span class="tag">L8</span>Lecture 9 (slide) · New Critical Thinking chs. 11–12 · Concise Guide ch.2</p>
+  <h1>Rhetoric · Defence against the dark arts</h1>
+  <div class="core"><span class="lab">Cốt lõi</span><p>Rhetoric thuyết phục qua <b>êthos, pathos, logos</b>. Êthos và pathos không tự thân phi lý, nhưng “dark arts” lợi dụng System 1 để khiến ta tin mà <b>không có lý do tốt</b>.</p></div>
+  <ul class="lo"><li><a href="#cct-l8-1"><b>8.1</b>Debate</a></li><li><a href="#cct-l8-2"><b>8.2</b>Rhetoric</a></li><li><a href="#cct-l8-3"><b>8.3</b>Dark arts</a></li></ul>
+
+  <h2 id="cct-l8-1"><span class="sec">8.1</span>Debate</h2>
+  <p>Motion/proposition/resolution · <b>Affirmative (Pro)</b> vs <b>Negative (Con)</b>. Format 3×3, mỗi người ≤ 2 phút, <b>Affirmative nói trước</b>, luân phiên.</p>
+  <div class="scroll"><table class="data">
+    <tr><th>Vai</th><th>Nhiệm vụ</th></tr>
+    <tr><td>Member 1</td><td>Affirmative: định nghĩa chủ đề, phạm vi, lập luận mở đầu. Opposition: bình luận định nghĩa + lập luận mở đầu chống.</td></tr>
+    <tr><td>Member 2</td><td>Lập luận khác + phản bác các lập luận dự đoán (chuẩn bị trước).</td></tr>
+    <tr><td>Member 3</td><td>Phản bác suốt buổi; kết thúc, củng cố lập luận đội mình.</td></tr>
+  </table></div>
+  <p>Rubric (mỗi mục /20): <b>Accuracy · Argumentation · Analysis · Critical Responsiveness · Creativity</b>. Ví dụ: Oxford Union (đội thắng quyết định bằng bỏ phiếu).</p>
+
+  <h2 id="cct-l8-2"><span class="sec">8.2</span>Rhetoric</h2>
+  <ul>
+    <li><b>Aristotle</b>: khả năng thấy điều <i>có thể thuyết phục</i> trong mỗi trường hợp.</li>
+    <li><b>Định nghĩa tiêu cực</b> (Bowell, Cowan &amp; Kemp): nỗ lực thuyết phục mà <b>không cố đưa lý do tốt</b>, thúc đẩy bằng cách khác.</li>
+  </ul>
+  <div class="scroll"><table class="data">
+    <tr><th>Êthos</th><th>Pathos</th><th>Logos</th></tr>
+    <tr><td>Phẩm chất người nói</td><td>Cảm xúc người nghe</td><td>Bản thân lập luận</td></tr>
+    <tr><td>Hợp lý khi liên quan đến độ tin cậy (competent + sincere). Phi lý khi dựa vào lôi cuốn, tự tin, ngoại hình.</td><td>Hợp lý khi cảm xúc là bằng chứng/giúp nhạy với bằng chứng. Phi lý khi bị thao túng.</td><td></td></tr>
+  </table></div>
+
+  <h2 id="cct-l8-3"><span class="sec">8.3</span>The dark arts</h2>
+  <ul>
+    <li><b>Motivated reasoning</b>: cảm xúc chứ không phải bằng chứng quyết định niềm tin — qua cách ta <b>chọn, cân, đánh giá</b> bằng chứng. <b>Rationalising</b>: câu chuyện bề ngoài hợp lý nhưng bằng chứng bị chọn thiên lệch. Ví dụ: <b>The Fox and the Grapes</b> (Aesop).</li>
+    <li>Cảm xúc không luôn cản trở lý trí: trắc ẩn, đồng cảm, chánh niệm, khiêm tốn. <b>Apt emotion ⇒ rational hơn; inapt ⇒ kém hơn.</b></li>
+    <li><b>Misleading vividness</b>: ví dụ sinh động ⇒ dễ nhớ ⇒ availability heuristic ⇒ khái quát vội. Liên quan: <b>“name one” fallacy</b>.</li>
+    <li><b>Appeal to ridicule</b>: chế giễu thay vì đưa bằng chứng (Schopenhauer về Hegel); dạng tinh vi là giọng khinh khỉnh.</li>
+    <li><b>Ad populum</b>: “mọi người tin p ⇒ p”.</li>
+    <li><b>Negative categorisation</b>: gán nhãn “lỗi thời”, “thuyết âm mưu”, “phản khoa học”… — không phải bằng chứng.</li>
+    <li><b>Presupposition-insertion</b> (loaded question): “Bạn đã thôi ngoáy mũi chưa?” — phủ định không xóa được giả định.</li>
+  </ul>
+  <div class="practice"><button type="button" class="btn pri" data-practice="8">Luyện 10 câu bài này</button></div>
+  <div class="pager"><a href="#cct-l7">← L7 · Science</a><a href="#cct-thi-thu">Thi thử 50 câu →</a></div>
+</section>
+
+<!-- ======================= SETUP ======================= -->
+<section class="sheet" data-cview="cct-thi-thu" hidden>
+  <div class="c-resume" data-resume-bar><b>⏸ Bài làm dở</b><span>Bạn có một bài thi chưa nộp.</span><button type="button" class="btn pri" data-resume>Làm tiếp</button><button type="button" class="btn" data-discard>Bỏ bài này</button></div>
+  <p class="eyebrow"><span class="tag">Mock</span>Ngân hàng <span data-bank-n></span> câu · chia đều 8 chủ đề</p>
+  <h1>Thiết lập bài làm</h1>
+  <p class="prose muted">Mỗi lượt rút ngẫu nhiên, xáo thứ tự đáp án. Đề thật có 50 câu; bộ câu hỏi ở đây do tự biên soạn từ slide để luyện tập.</p>
+  <div class="c-modes">
+    <button type="button" class="c-mode on" data-mode="exam"><b>Thi thử</b><span>Tính giờ, được đổi đáp án, chỉ xem kết quả sau khi nộp — giống phòng thi.</span></button>
+    <button type="button" class="c-mode" data-mode="practice"><b>Luyện tập</b><span>Chọn là biết đúng/sai ngay, kèm giải thích. Không tính giờ.</span></button>
+  </div>
+  <div class="c-field"><span class="lab">Số câu</span><div class="chips" id="cct-pickN"><button class="chip" data-v="10">10</button><button class="chip" data-v="20">20</button><button class="chip" data-v="30">30</button><button class="chip on" data-v="50">50 · như đề thật</button><button class="chip" data-v="all">Tất cả</button></div></div>
+  <div class="c-field" id="cct-timeField"><span class="lab">Thời gian</span><div class="chips" id="cct-pickT"><button class="chip" data-v="30">30′</button><button class="chip" data-v="45">45′</button><button class="chip on" data-v="60">60′</button><button class="chip" data-v="75">75′</button><button class="chip" data-v="90">90′</button><button class="chip" data-v="0">Không giới hạn</button></div></div>
+  <div class="c-field"><span class="lab">Chủ đề <button type="button" class="linkbtn" id="cct-allT" style="margin-left:.5rem">chọn tất cả</button> · <button type="button" class="linkbtn" id="cct-noneT">bỏ chọn</button></span><div class="chips" id="cct-pickTopics"></div></div>
+  <div class="practice" style="align-items:center"><button type="button" class="btn pri" id="cct-startBtn">Bắt đầu</button><span class="muted" style="font-size:.85rem">Phím tắt: <span class="kbd">A</span>–<span class="kbd">D</span> chọn · <span class="kbd">←</span> <span class="kbd">→</span> chuyển câu · <span class="kbd">F</span> đánh dấu</span></div>
+</section>
+
+<!-- ======================= EXAM ======================= -->
+<section class="sheet" data-cview="cct-lam-bai" hidden>
+  <div class="c-bar"><span class="c-tag acc" id="cct-modeTag">Thi thử</span><span class="bar"><i id="cct-prog" style="width:0%"></i></span><span class="mono muted" id="cct-progTxt" style="font-size:.82rem"></span><span class="c-timer" id="cct-timer">--:--</span></div>
+  <div class="c-meta"><span class="c-tag" id="cct-qNum"></span><span class="c-tag" id="cct-qTopic"></span></div>
+  <p class="c-qtext" id="cct-qText"></p>
+  <div class="c-opts" id="cct-qOpts"></div>
+  <div id="cct-qExplain"></div>
+  <div class="c-nav"><button type="button" class="btn" id="cct-prevBtn">← Câu trước</button><button type="button" class="btn c-flag" id="cct-flagBtn">⚑ Đánh dấu</button><button type="button" class="btn pri" id="cct-nextBtn">Câu tiếp →</button></div>
+  <div class="c-gridwrap">
+    <span class="lab">Bảng câu hỏi</span>
+    <div class="c-legend" id="cct-legend"></div>
+    <div class="c-grid" id="cct-gridNav"></div>
+    <div class="practice"><button type="button" class="btn pri" id="cct-submitBtn">Nộp bài</button><button type="button" class="btn" id="cct-quitBtn">Thoát · lưu bài làm dở</button></div>
+  </div>
+</section>
+
+<!-- ======================= RESULT ======================= -->
+<section class="sheet" data-cview="cct-ket-qua" hidden>
+  <p class="eyebrow"><span class="tag">Kết quả</span><span id="cct-resEyebrow"></span></p>
+  <h1 id="cct-resTitle">Kết quả</h1>
+  <div class="c-res">
+    <div class="c-card" style="text-align:center">
+      <div class="c-ring" id="cct-ring"></div>
+      <div class="muted" id="cct-scoreSub" style="font-size:.85rem"></div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:1rem">
+        <a class="btn pri" href="#cct-thi-thu" style="text-decoration:none;text-align:center">Làm đề mới</a>
+        <button type="button" class="btn" id="cct-retryWrongBtn">Luyện lại các câu sai</button>
+      </div>
+    </div>
+    <div class="c-card"><span class="lab">Kết quả theo chủ đề</span><p class="muted" style="font-size:.85rem;margin:.3rem 0 .6rem">Chủ đề dưới 70% nên đọc lại bài tương ứng (bấm tên để mở).</p><div id="cct-barList"></div></div>
+  </div>
+  <div class="chips c-filters" id="cct-filters"><button class="chip on" data-f="all">Tất cả</button><button class="chip" data-f="wrong">Sai &amp; bỏ trống</button><button class="chip" data-f="right">Đúng</button><button class="chip" data-f="flag">Đã đánh dấu</button></div>
+  <div id="cct-reviewList"></div>
+</section>
+
+<!-- ======================= HISTORY ======================= -->
+<section class="sheet" data-cview="cct-lich-su" hidden>
+  <p class="eyebrow"><span class="tag">Review</span>Lưu trên trình duyệt này</p>
+  <h1>Lịch sử làm bài</h1>
+  <div id="cct-histTopic"></div>
+  <h2 id="cct-ls-bang">Các lượt đã làm</h2>
+  <div class="scroll"><table class="data" id="cct-histTable"></table></div>
+  <div class="practice"><button type="button" class="btn" id="cct-clearHist">Xóa lịch sử</button></div>
+</section>
+</main>
+
+<aside class="rail" id="cct-side-rail" aria-label="Trợ lý học tập"></aside>
+</div>
+
+<footer class="site-foot">Tài liệu ôn tập tự tổng hợp từ slide Critical &amp; Creative Thinking (Lecture 1–9). Câu hỏi được biên soạn để luyện tập, không phải đề thi chính thức.</footer>
+
+<div class="c-modal" id="cct-modal"><div class="c-card"><h3 id="cct-mTitle"></h3><p id="cct-mBody" class="muted" style="margin:0"></p><div class="acts"><button type="button" class="btn" id="cct-mNo">Hủy</button><button type="button" class="btn pri" id="cct-mYes">Đồng ý</button></div></div></div>
+
+</div>
+
 
 <dialog class="acct-dlg" id="acct-dlg"></dialog>
 <dialog class="cmd-dlg" id="cmd-dlg"></dialog>
@@ -7573,6 +8226,533 @@ ACCT.init(); RAIL.init(); CMD.init(); FX.init(); UI.init();
 updatePill(); renderProgress();
 window.addEventListener("hashchange", route);
 route();
+})();
+</script>
+<script>
+/* ================= CCT app ================= */
+(function(){
+const TOPICS = {
+  1:{name:"Introduction to Critical Thinking", short:"Intro to CT", blurb:"System 1/2, bằng chứng, thiên kiến nhận thức, cấu trúc lập luận."},
+  2:{name:"Deductive Arguments", short:"Deduction", blurb:"Valid, sound, transmissive; equivocation; syllogism và Euler."},
+  3:{name:"Inductive Arguments", short:"Induction", blurb:"Statistical syllogism, generalization, analogy, abduction."},
+  4:{name:"Causal Inference", short:"Causation", blurb:"Difference-maker, confound, phương pháp Mill, double-blind."},
+  5:{name:"Probability and Frequency", short:"Probability", blurb:"Base rate, cây tần suất, các tiên đề, Bayes."},
+  6:{name:"Trust and the Media", short:"Media", blurb:"Lời chứng, dấu hiệu chuyên gia, bubble vs echo chamber."},
+  7:{name:"Trust and the Sciences", short:"Science", blurb:"Peer review, khủng hoảng tái lập, p-value, p-hacking."},
+  8:{name:"Rhetoric", short:"Rhetoric", blurb:"Êthos/pathos/logos, motivated reasoning, các mánh tu từ."}
+};
+const BANK = [
+/* ---------- 1. INTRO ---------- */
+{t:1,q:"Which description best fits System 2 (conscious rule processes) in dual process theory?",o:["Slow, deliberate and effortful reasoning whose steps we are aware of","Fast, automatic processes that deliver answers without our knowing how","Emotional reactions that reliably track the truth","Unconscious heuristics that critical thinking aims to eliminate entirely"],e:"System 2 chậm, có chủ đích, tốn công sức và ta ý thức được chuỗi lập luận. System 1 nhanh, tự động, vô thức. Critical thinking không loại bỏ System 1 (vẫn rất cần trong đời sống) mà dùng System 2 cho các vấn đề quan trọng."},
+{t:1,q:"A rare disease affects 1 in 100,000 people. Everyone with the disease has symptom S; 5% of people without the disease also have S. You have S. Roughly how likely is it that you have the disease?",o:["About 1 in 5,001 (≈0.02%)","About 95%","About 5%","About 50%"],e:"Trong 100.000 người: 1 người bệnh (có S); 99.999 người không bệnh → ~5.000 người có S. Tổng ~5.001 người có S, chỉ 1 người bệnh → ~1/5.001. Lỗi trực giác ở đây là bỏ qua tỉ lệ nền."},
+{t:1,q:"Four cards each have a number on one side and a colour on the other. Visible faces: 4, 7, red, green. Claim: ‘If a card has an even number on one side, its other side is red.’ Which cards must be turned over to test the claim?",o:["4 and green","4 and red","4 only","4, red and green"],e:"Lật thẻ 4 (số chẵn – mặt sau phải đỏ) và thẻ xanh lá (nếu mặt sau là số chẵn thì mệnh đề sai). Thẻ đỏ không cần: mệnh đề không nói ‘chỉ số chẵn mới có mặt đỏ’. Thẻ 7 không liên quan."},
+{t:1,q:"In the Wason selection task, why is it a mistake to turn over the red card?",o:["Whatever is on its back, it cannot show the claim to be false","Red cards always have even numbers on the back","The claim is only about cards showing colours","Turning it over could only confirm the claim, and confirmation is what we need"],e:"Mặt sau thẻ đỏ là chẵn hay lẻ thì mệnh đề ‘nếu chẵn thì đỏ’ vẫn không bị vi phạm. Muốn kiểm tra mệnh đề điều kiện, phải tìm trường hợp có thể bác bỏ nó (chẵn mà không đỏ). Chọn thẻ đỏ là biểu hiện của xu hướng tìm xác nhận."},
+{t:1,q:"A patient believes she will recover because she has read that optimism speeds recovery, not because of any medical evidence about her condition. Her reason for the belief is best described as:",o:["Pragmatic rather than epistemic","Epistemic, because the belief may help bring about its own truth","Evidential, because optimism is correlated with recovery","Irrational in every sense"],e:"Đây là lý do thực dụng (pragmatic): niềm tin có lợi cho cô. Nhưng mục tiêu nhận thức (epistemic aim) của niềm tin là sự thật – chỉ nên tin p nếu p có khả năng đúng."},
+{t:1,q:"According to the lecture’s definition, evidence for a claim p is:",o:["Any consideration that makes p more likely to be true","Any consideration that guarantees that p is true","Any reason that makes a person feel confident that p","Any statement that is offered as a premise for p"],e:"Bằng chứng = bất kỳ điều gì làm p có khả năng đúng cao hơn. Không cần bảo đảm (đó là suy diễn hợp lệ). Một tiền đề được ‘đưa ra’ cho p chưa chắc thực sự là bằng chứng."},
+{t:1,q:"Which of the following is the best example of an emotion functioning as evidence?",o:["A non-pathological feeling of guilt suggesting you have done something wrong","Believing your favourite team will win because you love them","Trusting a politician because he belongs to your group","Doubting bad news about your health because it is frightening"],e:"Cảm xúc đôi khi là bằng chứng (cảm giác tội lỗi bình thường gợi ý bạn đã làm sai). Các lựa chọn còn lại là nguyên nhân phi bằng chứng: wishful thinking, trung thành/nhóm, né tránh điều không muốn tin."},
+{t:1,q:"Lan assumes that most of her classmates share her opinion about a controversial policy, although a survey shows only 30% agree with her. This best illustrates:",o:["False consensus","Self-serving bias","Bias blind spot","Confirmation bias"],e:"False consensus = đánh giá quá cao mức độ người khác chia sẻ quan điểm/niềm tin của mình."},
+{t:1,q:"After winning a competition, Huy credits his talent; after losing the next one, he blames the unfair judges. This best illustrates:",o:["Self-serving bias","In-group bias","False consensus","Social projection"],e:"Self-serving bias: thành công quy cho bản thân (nội tại), thất bại quy cho bên ngoài."},
+{t:1,q:"Mai readily points out how her friends’ political views are distorted by bias, but insists her own views are formed purely from evidence. This best illustrates:",o:["Bias blind spot","False consensus","Self-serving bias","Wishful thinking"],e:"Bias blind spot: tin rằng chủ yếu người khác bị thiên kiến, còn mình thì không. Bài giảng nhấn mạnh confirmation bias ảnh hưởng tất cả – kể cả bạn."},
+{t:1,q:"Which of the following is NOT one of the ways confirmation bias operates, as described in the lecture?",o:["Deliberately inventing evidence for what one already believes","Looking for evidence that supports what one already believes","Noticing supporting evidence while failing to notice disconfirming evidence","Giving more weight to supporting evidence than to disconfirming evidence"],e:"Ba biểu hiện: (1) tìm kiếm, (2) chú ý, (3) đánh trọng số nghiêng về bằng chứng ủng hộ. Nó thường vô thức – không phải cố ý bịa bằng chứng."},
+{t:1,q:"Which passage is an ARGUMENT rather than an explanation?",o:["The suspect must have been at home: his car was in the driveway and his phone connected to the home Wi-Fi.","The bridge collapsed because its steel beams had rusted through.","I’m late because my bus broke down.","Leaves turn yellow in autumn because chlorophyll breaks down."],e:"Trong lập luận, tiền đề là bằng chứng để chứng minh kết luận (việc nghi phạm ở nhà chưa được chấp nhận). Trong giải thích, điều được giải thích đã được coi là đúng; các câu còn lại chỉ nói vì sao."},
+{t:1,q:"P1) Minh must take either Critical Thinking or Logic. P2) Minh will not take Logic. C) Minh will take Critical Thinking. If P2 turns out to be false, what happens to the argument?",o:["It is undercut: the premises no longer provide support for the conclusion","It is weakened, but P1 still provides some support for C","It remains equally strong, since P1 is still true","It becomes an independent-premise argument"],e:"Cấu trúc tiền đề liên kết (linked): các tiền đề chỉ hỗ trợ kết luận khi đi cùng nhau. Một tiền đề sai → undercut. Với cấu trúc độc lập thì chỉ bị weakened."},
+{t:1,q:"‘Minh will take Critical Thinking: he likes debating, his friends are taking it, and he is good at analytical thinking.’ If it turns out his friends are not taking the course, the argument is:",o:["Weakened but not undercut, because the other premises still give some support","Completely undercut, because all premises work only together","Unchanged, because a single premise never matters","Converted into a deductively valid argument"],e:"Cấu trúc tiền đề độc lập: mỗi tiền đề tự hỗ trợ một phần. Một tiền đề sai chỉ làm lập luận yếu đi; các tiền đề còn lại vẫn cung cấp bằng chứng."},
+{t:1,q:"Identify the conclusion: ‘The concert starts at 6. Traffic at 5 pm is always terrible, so we should leave at 4. After all, nobody wants to miss the opening act.’",o:["We should leave at 4","The concert starts at 6","Traffic at 5 pm is always terrible","Nobody wants to miss the opening act"],e:"Kết luận là điều lập luận muốn xác lập: ‘nên đi lúc 4 giờ’. Các câu còn lại là tiền đề. Kết luận không nhất thiết đứng cuối đoạn."},
+{t:1,q:"In the checker-shadow illusion, squares A and B look like different shades but are the same. The main lesson for critical thinking is that:",o:["Intuitive judgements can feel compelling yet be wrong, and conscious checking can correct them","Perception is never a source of knowledge","System 1 should be switched off whenever possible","Two people looking at the same image will always disagree"],e:"Trực giác (System 1) có thể sai dù rất ‘thuyết phục’; suy luận có ý thức (System 2) giúp phát hiện. Không có nghĩa là bỏ hẳn tri giác hay System 1."},
+{t:1,q:"An advert shows a famous actor smiling while holding a phone, with the caption ‘Be extraordinary.’ The main cause of belief it offers is:",o:["Non-evidential: positive feelings and association with a liked person","Evidential: the actor’s fame shows the phone is high quality","Evidential: the caption states a fact about the phone","Both evidential and non-evidential in equal measure"],e:"Quảng cáo dựa vào cảm xúc và sự yêu thích người nổi tiếng – nguyên nhân phi bằng chứng. Nhận ra điều này giúp tự bảo vệ trước thao túng."},
+{t:1,q:"Why, according to the lecture, should someone who cares only about achieving their goals still care about having true beliefs?",o:["Because achieving goals depends on true beliefs about how to achieve them","Because true beliefs always feel better than false ones","Because false beliefs are always caused by emotions","Because evidence is only relevant to academic questions"],e:"Nếu quan tâm đến mục tiêu (vd. sức khỏe), bạn cần niềm tin đúng về điều giúp đạt mục tiêu đó. Ngoài ra, phân biệt nguyên nhân có/không có bằng chứng giúp chống thao túng."},
+{t:1,q:"Which statement about System 1 is consistent with the lecture?",o:["It is vital to everyday life, but following it unreflectively often leads to incorrect reasoning","It is always wrong and should never be trusted","It is the slow, effortful system used in logic","It only operates when we are emotional"],e:"System 1 cần thiết vì ta thường phải nghĩ nhanh, nhưng có thể dẫn lạc hướng (như hai câu đố). Critical thinking học các kỹ thuật System 2 để không suy luận sai về vấn đề quan trọng."},
+/* ---------- 2. DEDUCTION ---------- */
+{t:2,q:"Which of the following is NOT equivalent to saying that an argument is deductively valid?",o:["The premises and the conclusion are all true","It is impossible for all the premises to be true and the conclusion false","The truth of the premises would guarantee the truth of the conclusion","The argument is truth-preserving"],e:"Hợp lệ là về mối quan hệ: NẾU tiền đề đúng thì kết luận phải đúng. Nó không đòi hỏi tiền đề hay kết luận thực sự đúng."},
+{t:2,q:"P1) All members of species X have lungs. P2) Creature y has lungs. C) So y is a member of species X. This argument is:",o:["Invalid, because y could belong to another species with lungs","Valid, because the conclusion follows from P1 and P2","Valid but unsound","Invalid, because P1 is false"],e:"Phản ví dụ: y thuộc loài Z cũng có phổi. Tiền đề đúng mà kết luận sai là có thể → không hợp lệ."},
+{t:2,q:"P1) If it is raining, the ground is wet. P2) The ground is wet. C) It is raining. Which statement is correct?",o:["The argument is invalid, although P2 raises the probability of C","The argument is valid, because P2 makes C more likely","The argument is valid but unsound","The argument is invalid because P1 is false"],e:"Đất ướt có thể do vòi tưới. Biết đất ướt làm tăng xác suất trời mưa nhưng như vậy chưa đủ cho tính hợp lệ suy diễn."},
+{t:2,q:"P1) Every tiger is a lizard. P2) Every lizard can fly. C) Every tiger can fly. This argument is:",o:["Valid but unsound","Invalid and unsound","Sound","Invalid but has a true conclusion"],e:"Tiền đề và kết luận đều sai, nhưng nếu tiền đề đúng thì kết luận buộc phải đúng → hợp lệ. Tiền đề sai nên không sound."},
+{t:2,q:"Which of the following combinations is IMPOSSIBLE?",o:["A sound argument with a false conclusion","A valid argument with a false conclusion","An invalid argument with true premises and a true conclusion","A valid argument with false premises and a true conclusion"],e:"Sound = hợp lệ + tiền đề đúng → kết luận chắc chắn đúng. Các tổ hợp còn lại đều có thể (vd. ‘Mọi mèo là chó; mọi chó là động vật; nên mọi mèo là động vật’: hợp lệ, tiền đề sai, kết luận đúng)."},
+{t:2,q:"‘A feather is light. Whatever is light cannot be dark. Therefore, a feather cannot be dark.’ The main problem is:",o:["Equivocation: ‘light’ means ‘not heavy’ in one premise and ‘bright’ in the other","The argument has a false conclusion, so it must be invalid","Transmission failure: the conclusion is the same as a premise","Hasty generalisation from a single feather"],e:"Fallacy of equivocation: một từ dùng với hai nghĩa, như ví dụ ‘Taylor Swift is a star’. Bề ngoài có vẻ hợp lệ nhưng thực chất không."},
+{t:2,q:"‘The engineer caused the delay by approving the design change, so the engineer is to blame for the delay.’ Which fallacy is most likely being committed?",o:["Equivocation between causal and moral responsibility","Affirming the antecedent","Appeal to ridicule","Transmission failure through circularity"],e:"Góp phần gây ra điều gì (trách nhiệm nhân quả) không nhất thiết có lỗi về đạo đức. Đánh tráo giữa hai nghĩa của ‘responsibility’ là equivocation tinh vi."},
+{t:2,q:"P1) Planet Earth is not flat. C) Therefore, planet Earth is not flat. Which assessment is correct?",o:["Valid and sound, but it fails to transmit warrant","Invalid, because the conclusion simply repeats the premise","Valid but unsound","Sound and therefore a good argument, since validity plus true premises is all that matters"],e:"Lập luận vòng tròn: hợp lệ và sound, nhưng tồi vì không truyền dẫn warrant – muốn có lý do tin tiền đề đã phải có lý do tin kết luận."},
+{t:2,q:"P1) I perceive a real room around me. C) Therefore, I am not in a simulation. Why might this argument fail even if it is sound?",o:["Warrant for P1 may already require warrant for C, so warrant fails to transmit","It is invalid, since P1 could be true and C false","It commits the fallacy of equivocation on ‘real’","It is an inductive argument with too small a sample"],e:"Nếu đang ở trong mô phỏng thì vẫn ‘thấy’ căn phòng thật. Có lẽ phải có lý do tin C trước mới có lý do tin P1 → transmission failure, dù tiền đề và kết luận khác nhau."},
+{t:2,q:"A counterexample to an argument is:",o:["A conceivable scenario in which the premises are true and the conclusion is false","A realistic scenario that shows the conclusion is actually false","An argument with the opposite conclusion","A scenario in which the premises are false and the conclusion is true"],e:"Phản ví dụ chỉ cần nhất quán/có thể hình dung – không cần thật hay hợp lý, có thể kỳ quặc. Nó chứng minh lập luận không hợp lệ."},
+{t:2,q:"What does Church’s Theorem imply for critical thinkers?",o:["There is no general mechanical procedure for testing the validity of deductive arguments","Every valid argument can be proven valid using Euler diagrams","Only syllogisms can be deductively valid","Formal logic can always decide whether a premise is true"],e:"Church’s Theorem: logic vị từ là không quyết định được – không có thuật toán chung để kiểm tra tính hợp lệ. Ta chỉ có công cụ cục bộ (phản ví dụ, Euler cho tam đoạn luận)."},
+{t:2,q:"P1) Some As are Bs. P2) Some Bs are Cs. C) Some As are Cs. This argument form is:",o:["Invalid, because the As and Cs could overlap different parts of B","Valid, because B links A and C","Valid only if A, B and C are non-empty","Invalid, because syllogisms cannot use ‘some’ twice"],e:"Vẽ Euler: A giao B, C giao B nhưng A và C không giao nhau → tiền đề đúng, kết luận sai → không hợp lệ."},
+{t:2,q:"P1) No test is fun. P2) Some interviews are tests. C) Some interviews are not fun. This argument is:",o:["Valid","Invalid, because some interviews might be fun","Invalid, because P1 is false","Valid only if all interviews are tests"],e:"Những buổi phỏng vấn là bài kiểm tra nằm trong tập ‘tests’, tập này tách biệt hoàn toàn với ‘fun’ → chúng không vui. Không vẽ được phản ví dụ → hợp lệ."},
+{t:2,q:"P1) All philosophers are introverts. P2) Some introverts are shy. C) Some philosophers are shy. This argument is:",o:["Invalid","Valid","Sound","Valid only if most introverts are shy"],e:"Euler: philosophers nằm trong introverts, nhưng phần ‘shy’ có thể nằm ở chỗ khác trong introverts, không chạm philosophers → không hợp lệ."},
+{t:2,q:"P1) All rabbits have fur. P2) Some pets are rabbits. C) Some pets have fur. Which form does this argument have?",o:["Some As are Bs; all Bs are Cs; so some As are Cs — a valid form","Some As are Bs; some Bs are Cs; so some As are Cs — an invalid form","All As are Bs; all Bs are Cs; so all As are Cs — a valid form","All As are Bs; some Bs are Cs; so some As are Cs — an invalid form"],e:"A = pets, B = rabbits, C = things with fur. ‘Some pets are rabbits; all rabbits have fur’ → đúng dạng hợp lệ đã chứng minh trong bài (philosophers–Greeks–classics)."},
+{t:2,q:"P1) All As are Bs. P2) All Cs are Bs. C) All As are Cs. Which is correct?",o:["Invalid: A and C can sit in separate regions inside B","Valid: both A and C are inside B, so A must be inside C","Valid only if B is small","Invalid, because universal premises can never yield a universal conclusion"],e:"Ví dụ: mọi mèo là động vật, mọi chó là động vật → mọi mèo là chó? Sai. Euler: A và C nằm rời nhau trong B. (Lưu ý: tiền đề phổ quát vẫn có thể cho kết luận phổ quát, vd. All A are B; All B are C ∴ All A are C.)"},
+{t:2,q:"P1) All As are Bs. P2) No Cs are Bs. C) No Cs are As. This argument is:",o:["Valid","Invalid, because some Cs might be As","Invalid, because there is no ‘some’ premise","Valid only if there are some As"],e:"A nằm trong B; C hoàn toàn ngoài B → C không thể giao A. Không vẽ được phản ví dụ → hợp lệ."},
+{t:2,q:"Using Euler diagrams, an argument is shown to be deductively valid when:",o:["There is no way to draw the premises as true while the conclusion is false","At least one way of drawing the premises makes the conclusion true","The most natural drawing of the premises makes the conclusion true","The circles for the subject and predicate overlap"],e:"Hợp lệ đòi hỏi MỌI cách vẽ tiền đề đúng đều làm kết luận đúng. Chỉ cần một cách vẽ (tiền đề đúng, kết luận sai) là đủ chứng minh không hợp lệ."},
+{t:2,q:"‘Simba is a cat; so Simba has hair’ is a reasonable non-deductive argument. Adding ‘Simba is a sphynx (a hairless breed)’ makes it bad. What does this show?",o:["Non-deductive arguments can be defeated by new evidence without any premise being undermined","The original argument was deductively valid","Adding premises always strengthens an argument","Statistical premises can never support conclusions about individuals"],e:"Lập luận phi suy diễn có thể bị đánh bại bởi thông tin thêm dù tiền đề cũ vẫn đúng. Ngược lại, thêm tiền đề vào một lập luận hợp lệ không bao giờ làm nó mất hợp lệ."},
+{t:2,q:"A town’s barber shaves all and only those people who do not shave themselves. What follows?",o:["The description is contradictory, so no such barber can exist","The barber shaves himself","The barber does not shave himself","The barber shaves himself only on some days"],e:"Nếu anh tự cạo → thuộc nhóm tự cạo → không được cạo cho mình. Nếu không tự cạo → phải cạo cho mình. Mâu thuẫn cả hai chiều → không thể tồn tại người thợ như vậy."},
+{t:2,q:"Which pairing of a property of deductive arguments with its definition is correct?",o:["Transmissive: rationally believing the premises makes it rational to believe the conclusion","Sound: the conclusion is probably true if the premises are true","Valid: the premises are true and support the conclusion","Transmissive: the argument has true premises and a true conclusion"],e:"Valid: tiền đề đúng thì kết luận phải đúng. Sound: valid + tiền đề đúng. Transmissive: warrant truyền từ tiền đề sang kết luận."},
+{t:2,q:"An argument has true premises and a true conclusion. What can we conclude?",o:["Nothing about its validity: it may be valid or invalid","It must be valid","It must be sound","It must transmit warrant"],e:"Tiền đề đúng, kết luận đúng không đảm bảo kết luận ‘follows from’ tiền đề. Ví dụ: ‘Paris ở Pháp. Vậy nước sôi ở 100°C (ở áp suất chuẩn).’ – tất cả đều đúng nhưng không hợp lệ."},
+/* ---------- 3. INDUCTION ---------- */
+{t:3,q:"‘Most VinUni students own a laptop. Hoa is a VinUni student. So Hoa owns a laptop.’ In this statistical syllogism, the reference class is:",o:["being a VinUni student","owning a laptop","Hoa","most"],e:"Dạng: Most As are Bs; x is an A; so x is a B. A = reference class (sinh viên VinUni), B = attribute class (có laptop)."},
+{t:3,q:"Most cats have hair. Most sphynxes have no hair. Simba is a sphynx (and so a cat). What should we conclude?",o:["Simba probably has no hair, because ‘sphynx’ is the narrower reference class","Simba probably has hair, because ‘cat’ is the larger and better-studied class","We cannot conclude anything, because the two reference classes conflict","Simba has a 50% chance of having hair"],e:"Quy tắc: luôn dùng reference class hẹp nhất mà ta có thông tin dự đoán. ‘Sphynx’ nằm trong ‘cat’ nên hẹp hơn và làm dự đoán của lớp rộng trở nên không liên quan."},
+{t:3,q:"In a statistical syllogism ‘n% of As are Bs; x is an A; so x is a B’, what happens as n approaches 100%?",o:["The argument gets stronger, and at 100% it becomes deductive","The argument gets weaker, because the sample becomes biased","It stays equally strong, since induction cannot be strengthened","It becomes an inductive generalisation"],e:"n càng cao càng mạnh; nếu tất cả As là Bs thì nó thành lập luận suy diễn."},
+{t:3,q:"How do inductive generalisations differ from statistical syllogisms?",o:["Generalisations move from a sample to a whole population; statistical syllogisms move from a general statistic to a particular case","Generalisations are deductive; statistical syllogisms are inductive","Generalisations concern individuals; statistical syllogisms concern populations","There is no difference; they are two names for the same form"],e:"Inductive generalisation: cụ thể → tổng quát (mẫu → tổng thể). Statistical syllogism: tổng quát → cụ thể (thống kê chung → cá thể)."},
+{t:3,q:"A researcher surveys members of a golf club and concludes that most people love golf. The main flaw is:",o:["The sample is unrepresentative because of selection bias","The sample is too large to be reliable","It confuses correlation with causation","It uses the wrong reference class in a statistical syllogism"],e:"Mẫu bị selection bias: thành viên câu lạc bộ golf không đại diện cho dân số chung."},
+{t:3,q:"‘The only sock in my drawer is black, so all socks are black.’ This is an example of:",o:["Hasty generalisation","Equivocation","Spurious corroboration","Base rate neglect"],e:"Hasty generalisation: khái quát từ mẫu quá nhỏ."},
+{t:3,q:"‘My great-grandmother smoked and lived to 102, so smoking doesn’t shorten lives.’ Which two problems does this inference have?",o:["The sample is tiny and unrepresentative","The sample is large but the conclusion is deductive","It uses the narrowest reference class and ignores analogies","It commits equivocation and a conjunction fallacy"],e:"Mẫu quá nhỏ (kết quả có thể do may rủi) và thiên lệch (không đại diện). Đây là ví dụ của availability heuristic – dùng trải nghiệm cá nhân làm mẫu."},
+{t:3,q:"A study of 5,000 pet owners in Anchorage, Alaska, found dog owners were more satisfied with their pets and lives, and concluded that dog owners in general are more satisfied. The best evaluation is:",o:["The sample is large, but it may not be representative of pet owners elsewhere","The sample is too small to support any conclusion","The induction is strong, because 5,000 is large enough for any population","The induction is deductively valid because the sample is large"],e:"Cỡ mẫu đủ lớn, nhưng chỉ lấy từ một thành phố có khí hậu/lối sống đặc thù → khó đại diện. Sức mạnh phụ thuộc cả cỡ mẫu lẫn tính đại diện."},
+{t:3,q:"Most people judge that English words beginning with ‘R’ are more common than words with ‘R’ as the third letter, though the reverse is true. This is due to:",o:["The availability heuristic","The representativeness heuristic","Confirmation bias","The gambler’s fallacy"],e:"Availability heuristic: ta khái quát dựa trên ví dụ dễ nhớ ra; từ bắt đầu bằng R dễ nghĩ ra hơn."},
+{t:3,q:"Two incompatible theories both fit all the data collected so far. This situation is called:",o:["Underdetermination of theory by data","Hasty generalisation","Transmission failure","A confounding variable"],e:"Underdetermination: dữ liệu không đủ để xác định lý thuyết nào đúng; với hai lý thuyết không tương thích, nhiều nhất một cái đúng."},
+{t:3,q:"Unlike inductive generalisations, a strong argument from analogy:",o:["Does not need a large sample, provided the compared things are relevantly and structurally similar","Requires a large, randomly selected sample","Guarantees the truth of its conclusion","Depends only on how many superficial features the two things share"],e:"Lập luận loại suy không cần nhiều mẫu; nó mạnh khi hai đối tượng tương tự về cấu trúc ở những khía cạnh liên quan. Không có thuật toán để xác định điều này."},
+{t:3,q:"Argument 1: marijuana is addictive and harmful and is illegal; fast food, cigarettes and alcohol are addictive and harmful; so they should be illegal. Argument 2: guns are metal, weigh ~2 kg and are illegal; spanners and hammers are metal and weigh ~2 kg; so they should be illegal. Which is stronger, and why?",o:["Argument 1, because the shared features are relevant to the reason for illegality","Argument 2, because the similarities are physical and measurable","Argument 2, because it compares more objects","They are equally strong, since both have the same logical form"],e:"Loại suy mạnh khi điểm tương đồng liên quan đến thuộc tính được suy ra. Gây nghiện/hại sức khỏe liên quan đến lý do cấm; kim loại và trọng lượng thì không."},
+{t:3,q:"Testing a drug on mice and inferring that it will have the same effect on humans is reasonable only if:",o:["Mice and humans are relevantly analogous in the anatomy/physiology involved","The sample of mice is larger than the human population","The drug was tested double-blind on humans first","Mice and humans share many superficial features"],e:"Thử nghiệm trên chuột là lập luận loại suy: chỉ hợp lý khi giải phẫu/sinh lý liên quan tương tự. Tiền lệ pháp lý (legal precedent) cũng là loại suy."},
+{t:3,q:"‘Bison and pachycephalosaurus both have reinforced skulls. Bison ram each other. So pachycephalosauruses rammed each other.’ This is:",o:["An argument from analogy","A statistical syllogism","An inductive generalisation","A deductively valid syllogism"],e:"Dạng loại suy: x và y giống nhau ở một số khía cạnh; x có F; nên y có F."},
+{t:3,q:"‘The window is broken, my laptop is missing and drawers are emptied on the floor; the best explanation is that I was burgled; so I was burgled.’ This argument is:",o:["Abduction (inference to the best explanation)","Inductive generalisation","Argument from analogy","Deduction"],e:"Abduction: các dữ kiện Q, R, S đúng; lời giải thích tốt nhất là X; nên X đúng."},
+{t:3,q:"Which is NOT one of the guides to a good explanation listed in the lecture?",o:["It should be as detailed and complex as possible","It should give an account of why the facts are true","It should entail, or at least raise the probability of, the facts","It should have independent plausibility"],e:"Tiêu chí: giải thích vì sao; kéo theo/tăng xác suất dữ kiện; hợp lý độc lập; đơn giản nhất có thể (Ockham’s Razor); rõ ràng là tốt nhất. ‘Càng phức tạp càng tốt’ đi ngược Ockham."},
+{t:3,q:"Five strange events occurred in a lab. Hypothesis H1 (one power surge) explains all of them. Hypothesis H2 posits five separate, unrelated faults. Other things being equal, H1 is better because of:",o:["Ockham’s Razor","The narrowest reference class rule","The method of agreement","Underdetermination"],e:"Ockham’s Razor: một giả thuyết giải thích A, B, C… tốt hơn nhiều giả thuyết riêng lẻ, nếu các điều kiện khác như nhau."},
+{t:3,q:"If two rival explanations of the data are equally good, the lecture says:",o:["We have no reason to believe one over the other","We should believe the one we thought of first","We should believe both","We should believe whichever has more supporters"],e:"Tiêu chí thứ năm: giải thích phải rõ ràng là tốt nhất; có đối thủ ngang bằng thì không có lý do chọn một cái."},
+{t:3,q:"Doctor is related to Patient in the same way as Teacher is related to:",o:["Student","Customer","Client","Friend"],e:"Quan hệ cấu trúc: người chăm sóc/giáo dục – người trực tiếp nhận sự chăm sóc/giáo dục. Sự tương đồng phải là cấu trúc, không phải bề ngoài."},
+{t:3,q:"Sword is related to Slaughter in the same way as Scalpel is related to:",o:["Surgery","Murder","Stab","Chopping"],e:"Quan hệ: công cụ – hoạt động đặc trưng của nó. ‘Murder/Stab’ chỉ giống bề ngoài (bạo lực, sắc nhọn)."},
+{t:3,q:"Which example best illustrates the availability heuristic leading to a bad inductive generalisation?",o:["Concluding that plane travel is more dangerous than car travel after seeing news of a crash","Concluding that most VinUni students are under 30 after checking enrolment records","Inferring a hypothesis about a sequence from the pattern so far","Using the narrowest reference class for a prediction"],e:"Tai nạn máy bay được đưa tin rộng rãi, dễ nhớ → ta khái quát từ ví dụ ‘sẵn có’ chứ không từ mẫu đại diện."},
+/* ---------- 4. CAUSATION ---------- */
+{t:4,q:"According to the lecture, what is it for A to cause B?",o:["A makes a difference to whether B happens","A is regularly followed by B","A and B are strongly correlated","A is the complete set of conditions for B"],e:"Nguyên nhân là ‘difference-maker’. Tương quan hay sự nối tiếp không đủ; và nguyên nhân ta quan tâm thường không phải nguyên nhân toàn phần."},
+{t:4,q:"‘If I had left ten minutes earlier, I would have caught the train.’ This is:",o:["A counterfactual","A subjunctive about the future","A general causal claim","A statistical syllogism"],e:"Counterfactual: ‘If it had been A, it would have been B’ (về điều đã không xảy ra). Subjunctive: ‘If it were A, it would be B’."},
+{t:4,q:"We say striking a match caused it to light, although oxygen was also needed. This shows that:",o:["Everyday causal claims usually pick out partial, not complete, causes","Oxygen is not really a cause of the match lighting","Causal claims are always false","Only the last event before an effect counts as its cause"],e:"Nguyên nhân ta nói đến thường không phải nguyên nhân toàn phần; oxy cũng là nguyên nhân nhưng không được nhắc."},
+{t:4,q:"Which of the following is a GENERAL causal claim?",o:["Vaccinations prevent rabies","Dropping the vase caused it to break","The assassination of Franz Ferdinand caused the First World War","Striking this match caused it to light"],e:"Causal claim tổng quát nói về loại sự kiện (vaccine ngừa dại, hút thuốc gây ung thư). Các lựa chọn còn lại là cụ thể (particular)."},
+{t:4,q:"Which sentence makes a causal claim, even though it does not use the word ‘cause’?",o:["The policy improved the economy","The economy was larger in 2020 than in 2010","Most economists hold PhDs","GDP stands for Gross Domestic Product"],e:"Nhiều tuyên bố nhân quả ẩn trong động từ: improved, prevented, killed, fed, ruined…"},
+{t:4,q:"Why do women with very high IQs usually marry partners with lower IQs? The best answer is:",o:["It is statistically almost inevitable, so no causal explanation is needed","High-IQ women prefer less intelligent partners","High-IQ men avoid high-IQ women","Marriage lowers the IQ of one partner"],e:"Nếu IQ ≥ 145 thì ≥ 99,9% dân số có IQ thấp hơn → gần như chắc chắn cưới người IQ thấp hơn. Đây là giải thích cấu trúc, không cần nguyên nhân. System 1 hay gán nhân quả khi không cần."},
+{t:4,q:"A and B are strongly correlated. Which is NOT one of the alternatives to ‘A causes B’ listed in the lecture?",o:["A is only a partial cause of B","The correlation is due to chance","B causes A","A third factor C causes both A and B"],e:"Các khả năng khác: tình cờ; giải thích cấu trúc (phi nhân quả); B gây A; yếu tố thứ ba C gây cả A và B. ‘A là nguyên nhân một phần của B’ vẫn có nghĩa là A gây B."},
+{t:4,q:"‘Since the new mayor took office, crime has fallen. So the new mayor reduced crime.’ This commits:",o:["Post hoc ergo propter hoc","Ad populum","Base rate neglect","Equivocation"],e:"Post hoc ergo propter hoc (‘after this, therefore because of this’): cho rằng A gây B chỉ vì A tương quan/đi trước B."},
+{t:4,q:"David Hume argued that when one billiard ball hits another, we:",o:["Perceive one event followed by another, but not the causation itself","Directly perceive the force that causes the second ball to move","Cannot perceive either ball’s motion","Perceive causation only when the experiment is controlled"],e:"Hume: ta không tri giác được nhân quả, chỉ thấy sự nối tiếp/tương quan. Giải pháp của bài giảng: những mẫu tương quan đặc thù là bằng chứng cho nhân quả."},
+{t:4,q:"You feel ill on some days but not others. You notice that the only consistent difference between ill days and well days is that on ill days you ate dairy. You are using:",o:["The method of difference","The method of agreement","The method of concomitant variation","Abduction from a single case"],e:"Method of difference: so sánh trường hợp có B với trường hợp không có B; nếu A là điểm khác biệt thì đó là bằng chứng A gây B."},
+{t:4,q:"You list all the occasions you felt ill and find that dairy is the one thing all those meals had in common. You are using:",o:["The method of agreement","The method of difference","The method of concomitant variation","A double-blind trial"],e:"Method of agreement: so sánh nhiều trường hợp CÓ B; nếu chúng đều có chung A thì đó là bằng chứng A gây B."},
+{t:4,q:"You vary how much dairy you eat each day and find the severity of your symptoms rises and falls with the amount. You are using:",o:["The method of concomitant variation","The method of agreement","The method of difference","The representativeness heuristic"],e:"Concomitant variation: thay đổi lượng A và quan sát lượng B có biến thiên theo không."},
+{t:4,q:"Children’s shoe size correlates with their reading ability. The most plausible confounding variable is:",o:["Age","Shoe brand","Reading speed","Foot health"],e:"Tuổi tương quan với cỡ giày và giải thích khác biệt khả năng đọc. Confound = yếu tố C tương quan với A hoặc B và có thể là nguyên nhân thật của B."},
+{t:4,q:"People who use a sauna once a week live longer. Which is the best candidate confound?",o:["Sauna users tend to be wealthier, with better healthcare and diets","Sauna use makes people sweat","Saunas are hot","Saunas are more expensive in winter"],e:"Thu nhập/lối sống có thể gây ra cả việc đi sauna lẫn tuổi thọ cao → yếu tố thứ ba C."},
+{t:4,q:"A new antidepressant is given in January to many people reporting depression; by April most report improved mood. Which is NOT a plausible confound?",o:["The drug’s active ingredient","Natural recovery over time","Seasonal change from winter to spring","The placebo effect from expecting to improve"],e:"Thành phần hoạt tính chính là A cần kiểm tra, không phải confound. Hồi phục tự nhiên, sang xuân, hiệu ứng giả dược đều có thể giải thích sự cải thiện → cần nhóm đối chứng."},
+{t:4,q:"In a drug trial, why should subjects be randomly assigned to the experimental and control groups?",o:["To prevent selection bias, e.g. more optimistic people choosing the drug","To make sure the experimenters know who receives the drug","To increase the placebo effect in the control group","To guarantee the result will be statistically significant"],e:"Phân nhóm ngẫu nhiên giảm selection bias. Nếu không thể, so sánh like-for-like (vd. người không lạc quan ở cả hai nhóm)."},
+{t:4,q:"In a trial, subjects do not know whether they receive the drug or a placebo, but the researchers do. This is:",o:["A single-blind experiment","A double-blind experiment","An uncontrolled study","A like-for-like comparison"],e:"Single-blind: chỉ người tham gia không biết nhóm → kiểm soát hiệu ứng giả dược. Double-blind: cả người tham gia lẫn người thực nghiệm đều không biết."},
+{t:4,q:"Why do double-blind trials keep the experimenters ignorant of group assignment?",o:["Experimenters may interpret or influence subjects’ behaviour differently","Experimenters are usually insincere","To make the trial cheaper","To prevent the placebo effect in the experimenters"],e:"Người thực nghiệm biết nhóm có thể (vô tình) diễn giải hoặc tác động khác nhau → cũng là confound."},
+{t:4,q:"Rank from weakest to strongest support for a causal claim: (i) study with some controls; (ii) anecdotal correlation; (iii) randomised, placebo-controlled, double-blind study; (iv) careful large study without controls.",o:["ii, iv, i, iii","iv, ii, i, iii","ii, i, iv, iii","i, ii, iv, iii"],e:"Anecdotal (rất yếu) → không kiểm soát (yếu) → một số kiểm soát (vừa) → ngẫu nhiên + giả dược + mù đôi (mạnh hơn)."},
+{t:4,q:"In an experiment testing whether light affects plant growth, which is the dependent variable?",o:["The height of the plants after two weeks","The amount of light each plant receives","The amount of water given","The type of soil"],e:"Biến độc lập A: lượng ánh sáng. Biến phụ thuộc B: chiều cao cây. Nước, đất, nhiệt độ, chậu: biến kiểm soát."},
+{t:4,q:"Heavy social media use correlates with poor mental health. Someone suggests that people who already feel depressed spend more time scrolling. This alternative is:",o:["Reverse causation (B causes A)","A common cause","A structural explanation","Chance"],e:"Đảo chiều nhân quả: sức khỏe tâm thần kém (B) dẫn đến dùng mạng xã hội nhiều (A)."},
+{t:4,q:"The lecture notes that ‘we can only control for possible confounds that we have thought of.’ What lesson is drawn?",o:["Critical thinking requires imagination and creative thinking","Controlled experiments are worthless","Only laboratory sciences can establish causation","Confounds can always be eliminated by larger samples"],e:"Chỉ kiểm soát được confound mình nghĩ ra → tư duy phản biện cần trí tưởng tượng và sáng tạo."},
+{t:4,q:"In an experiment that cannot randomly assign people to groups, how can selection bias still be mitigated?",o:["By comparing like-for-like subgroups across the control and experimental groups","By letting subjects choose their own group","By using a smaller sample","By telling subjects which group they are in"],e:"Bài giảng: nếu không ngẫu nhiên được, so sánh like-for-like (vd. người không lạc quan ở nhóm đối chứng với người không lạc quan ở nhóm thực nghiệm)."},
+/* ---------- 5. PROBABILITY ---------- */
+{t:5,q:"In a lottery drawing 6 balls from 1–59, which sequence is more likely: 1,2,3,4,5,6 or 12,50,6,4,32,47?",o:["They are equally likely","12,50,6,4,32,47, because it looks more random","1,2,3,4,5,6, because small numbers are drawn more often","It depends on the previous week’s results"],e:"Mọi bộ số cụ thể có xác suất như nhau. Cảm giác dãy thứ hai ‘dễ ra hơn’ đến từ representativeness heuristic – trông giống dãy xổ số điển hình."},
+{t:5,q:"A roulette ball has landed on red ten times in a row. Someone bets on black, reasoning that black is ‘due’. This is:",o:["The gambler’s fallacy, a product of the representativeness heuristic","Base rate neglect","The conjunction fallacy","A correct application of the negation rule"],e:"Các lần quay độc lập về xác suất; kết quả trước không làm đen có khả năng hơn. Dãy lẫn đỏ/đen ‘trông giống’ ngẫu nhiên hơn nên ta tưởng vậy."},
+{t:5,q:"Which is more probable? (1) The shooting was committed by a man. (2) The shooting was committed by a male gang member.",o:["(1) is at least as probable as (2)","(2) is more probable, given the neighbourhood’s gang violence","They are exactly equally probable","It cannot be determined without base rates"],e:"Conjunction fallacy: (2) là trường hợp con của (1), nên Prob(2) ≤ Prob(1) bất kể bối cảnh."},
+{t:5,q:"Prob(rain) = 20%. Prob(delay | rain) = 75%. Prob(delay | no rain) = 10%. What is Prob(delay)?",o:["23%","85%","15%","32.5%"],e:"100 ngày: 20 mưa × 75% = 15 trễ; 80 không mưa × 10% = 8 trễ → 23/100 = 23%."},
+{t:5,q:"Prob(rain) = 30%. Prob(delay | rain) = 60%. Prob(delay | no rain) = 20%. What is Prob(delay)?",o:["32%","18%","80%","40%"],e:"100 ngày: 30 × 0,6 = 18; 70 × 0,2 = 14 → 32%."},
+{t:5,q:"1 in 10,000 men in a low-risk group has HIV. If a man has HIV, the test is positive 99.9% of the time; if he does not, it is negative 99.99% of the time. A low-risk man tests positive. Approximately how likely is it that he has HIV?",o:["About 50%","About 99.9%","About 99.99%","About 0.01%"],e:"10.000 người: 1 có HIV → ~1 dương tính; 9.999 không có → ~1 dương tính giả. Trong ~2 người dương tính chỉ 1 có HIV → ~50%."},
+{t:5,q:"A disease affects 1% of people. The test detects 90% of cases and gives a false positive in about 9% of healthy people. Approximately what is the probability that someone who tests positive has the disease?",o:["About 9%","About 90%","About 91%","About 50%"],e:"1.000 người: 10 bệnh → 9 dương tính; 990 khỏe → ~89 dương tính giả. P(bệnh | +) ≈ 9/98 ≈ 9%."},
+{t:5,q:"To know the probability that someone has a disease given a positive test, which three things must we know?",o:["The base rate, the false positive rate and the false negative rate","The sample size, the p-value and the base rate","The false positive rate, the cost of the test and the doctor’s opinion","Only the test’s overall accuracy"],e:"Cây tần suất cho thấy cần đủ ba: tỉ lệ nền, tỉ lệ dương tính giả, tỉ lệ âm tính giả."},
+{t:5,q:"Base rate neglect in medical diagnosis typically involves:",o:["Confusing the false positive rate with the chance of not being ill given a positive result","Giving too much weight to the prior probability of disease","Using frequency trees instead of intuition","Believing that rare diseases are common"],e:"System 1 đánh đồng ‘xác suất xét nghiệm sai’ với ‘xác suất không bị bệnh khi dương tính’, bỏ qua tỉ lệ nền."},
+{t:5,q:"Prob(rain tomorrow) = 0.7 and Prob(high winds tomorrow) = 0.6. Why can’t we use Axiom 3 to conclude Prob(rain or high winds) = 1.3?",o:["Axiom 3 applies only to incompatible claims, and rain and wind can occur together","Axiom 3 applies only to logically necessary truths","Probabilities of weather events cannot be added","Axiom 3 requires the two probabilities to be equal"],e:"Axiom 3 chỉ áp dụng khi p và q không thể cùng đúng. Nếu chồng lấn thì phải trừ phần giao (General Disjunction Rule) để tránh đếm trùng."},
+{t:5,q:"Prob(p) = 0.6, Prob(q) = 0.6, Prob(p & q) = 0.3. What is Prob(p or q)?",o:["0.9","1.2","0.3","0.36"],e:"General Disjunction Rule: 0,6 + 0,6 − 0,3 = 0,9."},
+{t:5,q:"Prob(p) = 0.2 and Prob(q | p) = 0.4. What is Prob(p & q)?",o:["0.08","0.6","0.5","0.2"],e:"General Conjunction Rule: Prob(p & q) = Prob(p) × Prob(q | p) = 0,2 × 0,4 = 0,08."},
+{t:5,q:"Prob(p or q) = 0.7. What is Prob(not-p & not-q)?",o:["0.3","0.7","0.09","It cannot be determined"],e:"‘not-p & not-q’ tương đương ‘not-(p or q)’. Negation Rule: 1 − 0,7 = 0,3."},
+{t:5,q:"Prob(p & q) = 0.12 and Prob(q) = 0.3. What is Prob(p | q)?",o:["0.4","0.036","0.42","0.25"],e:"Conditional Probability Rule: Prob(p | q) = Prob(p & q) / Prob(q) = 0,12 / 0,3 = 0,4."},
+{t:5,q:"Prob(p | q) = 0 and Prob(q) = 0.6. What is Prob(p & q)?",o:["0","0.6","0.4","1"],e:"Prob(p & q) = Prob(q) × Prob(p | q) = 0,6 × 0 = 0."},
+{t:5,q:"Which statement about Axiom 2 is correct?",o:["If p is logically necessary, Prob(p) = 1; but Prob(p) = 1 does not imply p is logically necessary","If Prob(p) = 1, then p is logically necessary","Only logically necessary claims can be true","Axiom 2 applies only to incompatible claims"],e:"Axiom 2 chỉ đi một chiều. Điều tất yếu logic chắc chắn đúng, nhưng có những điều tất yếu đúng mà không tất yếu logic."},
+{t:5,q:"In Bayes’ theorem, Prob(h | e) = Prob(h) × Prob(e | h) / Prob(e). What is Prob(e) called?",o:["Expectedness","Likelihood","Prior probability","Posterior probability"],e:"Prob(h|e): posterior; Prob(h): prior; Prob(e|h): likelihood; Prob(e): expectedness – xác suất của e dù h đúng hay sai."},
+{t:5,q:"Prob(h) = 0.1, Prob(e | h) = 0.8, Prob(e) = 0.2. What is Prob(h | e)?",o:["0.4","0.16","0.08","0.25"],e:"Bayes: 0,1 × 0,8 / 0,2 = 0,4."},
+{t:5,q:"A palm reader predicts you will pass THINK1010, and you do. Why is this weak evidence that palm reading works?",o:["You were very likely to pass anyway, so the evidence has high expectedness","The prior probability of passing was very low","The likelihood of passing, given that palm reading works, is low","Palm reading cannot be described in probabilistic terms"],e:"e càng được dự đoán trước dù h đúng hay sai (expectedness cao) thì e càng yếu như bằng chứng cho h. Đoán trúng sự kiện rất bất ngờ mới là bằng chứng đáng kể."},
+{t:5,q:"According to Bayes’ theorem, which change makes evidence e STRONGER support for hypothesis h?",o:["e becomes more likely given h, and less expected overall","e becomes more expected whether or not h is true","Prob(e | h) decreases","e becomes equally likely whether or not h is true"],e:"Likelihood càng cao, expectedness càng thấp → e càng hỗ trợ h mạnh. Nếu e như nhau dù h đúng hay sai thì e không phải bằng chứng cho h."},
+{t:5,q:"Someone has excellent evidence that she has won the lottery. Which statement is correct?",o:["Winning is metaphysically improbable but epistemically probable for her","Winning is both metaphysically and epistemically improbable for her","Her evidence changes the objective chance of winning","Epistemic probability only applies to frequencies"],e:"Metaphysical = khách quan, do thực tế thế giới (tần suất). Epistemic = mức khả dĩ đối với một người dựa trên bằng chứng họ có."},
+{t:5,q:"You show symptoms associated with a disease, but you have no idea how common the disease is. According to the lecture, you should:",o:["Suspend judgement on how probable the symptoms make the disease","Conclude the disease is probable, since the symptoms fit it","Conclude the disease is improbable, since most diseases are rare","Treat the false positive rate as the probability of not having the disease"],e:"Không biết prior thì không thể biết posterior; nên tạm hoãn phán đoán."},
+{t:5,q:"What is the main advantage of frequency trees?",o:["They make base rates and conditional probabilities explicit, avoiding base rate neglect","They remove the need for any numbers","They show which variable is the cause","They guarantee deductive validity"],e:"Cây tần suất là phương pháp System 2, làm rõ tỉ lệ nền và xác suất có điều kiện; nghiên cứu còn cho thấy nó rèn luyện trực giác xác suất."},
+{t:5,q:"In the HIV frequency tree, a 0.01% chance of testing positive without HIV corresponds in Bayesian terms to:",o:["Prob(e | not-h) = 0.0001","Prob(h) = 0.0001","Prob(e | h) = 0.999","Prob(h | e) = 0.0001"],e:"Base rate 1/10.000 ↔ prior Prob(h) = 0,0001; 99,9% dương tính khi có HIV ↔ likelihood Prob(e|h) = 0,999; 0,01% dương tính khi không có ↔ Prob(e | not-h) = 0,0001."},
+/* ---------- 6. MEDIA ---------- */
+{t:6,q:"According to the lecture, what are the three broad ways of acquiring knowledge?",o:["Perception/experience, reflection, and testimony","Perception, emotion, and intuition","Testimony, authority, and consensus","Deduction, induction, and abduction"],e:"Ba nguồn: tri giác/trải nghiệm của bản thân, suy ngẫm (reflection), và lời chứng (testimony) của người khác."},
+{t:6,q:"Which of the following can you know only by relying on testimony?",o:["Your own date of birth","That you are currently feeling hungry","That 2 + 2 = 4","That the room you are in is bright"],e:"Ngày sinh của bạn chỉ biết qua lời người khác. Đói/sáng là tri giác; 2+2=4 là suy ngẫm."},
+{t:6,q:"A speaker is trustworthy only if they are:",o:["Both competent and sincere","Either competent or sincere","Regarded as an expert by the public","Confident and charismatic"],e:"Xác suất lời nói đúng phụ thuộc năng lực (competence) và chân thành (sincerity). Thiếu một trong hai là không đáng tin."},
+{t:6,q:"A financial analyst knows a company is failing but tells investors it is healthy because he holds its shares. He is:",o:["Competent but insincere","Sincere but incompetent","Both competent and sincere","Neither competent nor sincere"],e:"Biết sự thật (có năng lực) nhưng nói sai vì lợi ích (không chân thành) → điều anh nói sai dù anh biết sự thật."},
+{t:6,q:"Which is a reason a speaker might be less COMPETENT (rather than less sincere)?",o:["They are speculating outside their area of knowledge","They would lose their job by telling the truth","They think they can get away with a false claim","They would gain attention by exaggerating"],e:"Kém năng lực khi: nói ngoài lĩnh vực, cẩu thả, dùng heuristic không đáng tin, suy luận thiên lệch, có epistemic vices. Các lựa chọn còn lại là về động cơ (sincerity)."},
+{t:6,q:"What does the lecture conclude about the ‘argument from authority’?",o:["It is not fallacious in itself; it depends on whether the appeal to authority is rational","It is always a logical fallacy","It is acceptable only in mathematics","It is fallacious because knowledge from authority is fallible"],e:"Bài giảng cho rằng mô tả ‘luôn là ngụy biện’ (như Wikipedia) là gây hiểu lầm. Có thể viết lại thành tam đoạn luận thống kê hoặc abduction. Tính có thể sai không làm mất tri thức – ngoài toán học, hầu hết tri thức đều có thể sai."},
+{t:6,q:"When an argument from authority is reconstructed as a statistical syllogism, which premise is needed?",o:["Most of what x says about subject S is true","Everything x says about every subject is true","x is famous","Most people believe what x says"],e:"P1) Phần lớn điều x nói về S là đúng; P2) p thuộc S; P3) x nói p; C) p. Lưu ý giới hạn ‘về chủ đề S’."},
+{t:6,q:"Which response is an ad hominem FALLACY?",o:["‘Her proof can’t be valid — she’s been divorced three times.’","‘I doubt his eyewitness report; he has been caught lying under oath before.’","‘She is an economist, not an epidemiologist, so her testimony about vaccines carries little weight.’","‘He is paid by the tobacco industry, so I am less confident in his testimony about smoking.’"],e:"Tấn công người đưa ra lập luận mà không chỉ ra lập luận sai là ngụy biện. Nhưng khi đánh giá LỜI CHỨNG, đặc điểm người nói (nói dối, lợi ích, ngoài chuyên môn) là liên quan hợp lý."},
+{t:6,q:"The novice/expert problem argues that non-experts can never rationally trust experts. The ‘signs of expertise’ (consensus, being regarded as an expert, etc.) most directly challenge which premise?",o:["That we can have evidence someone tells the truth about S only if we can verify some of their claims about S","That we can rationally trust testimony only if we believe the speaker is trustworthy","That I am a non-expert","That S is a subject only experts have knowledge of"],e:"Dấu hiệu chuyên môn là bằng chứng (có thể sai) về độ tin cậy mà không cần tự kiểm chứng tuyên bố của họ – thách thức P3."},
+{t:6,q:"A single physicist confidently tells you which interpretation of quantum mechanics is correct. Why should this not make you confident?",o:["There is no expert consensus on the question","Physicists are not experts on physics","The physicist is outside their area of expertise","Quantum mechanics is a matter of opinion"],e:"Dấu hiệu ‘expert consensus’: nếu không có đa số đáng kể chuyên gia đồng ý, lời một chuyên gia không nên khiến ta tự tin."},
+{t:6,q:"A Nobel-winning physicist publishes a book claiming to have solved the problem of consciousness. Which sign of expertise should lower your confidence?",o:["Area of expertise","Track record","Being regarded as an expert","Expert consensus within physics"],e:"Chuyên gia chỉ là chuyên gia trong lĩnh vực của mình; tuyên bố ngoài lĩnh vực không được chuyên môn đó bảo chứng."},
+{t:6,q:"Why does the lecture reject the strategy of trusting no-one?",o:["It is epistemically irrational not to believe p when there is sufficient evidence for p","Scepticism is always pragmatically useful","Experts are always trustworthy","Testimony is the only source of knowledge"],e:"Tin khi thiếu bằng chứng là phi lý; KHÔNG tin khi có đủ bằng chứng cũng phi lý. Thận trọng mà không hoài nghi quá mức."},
+{t:6,q:"Social media lacks expert reviewers who check quality before publication. This is the problem of:",o:["Gatekeeping","Spurious corroboration","Source-citation","Echo chambers"],e:"Gatekeeping: tạp chí học thuật có peer review (không hoàn hảo nhưng là một hàng rào); mạng xã hội thì không."},
+{t:6,q:"Tuan sees only posts that share his views because the algorithm never shows him others; he has nothing against the other side. Ngoc belongs to a group that teaches members that anyone who disagrees is a paid liar. Which is correct?",o:["Tuan is in an epistemic bubble; Ngoc is in an echo chamber","Tuan is in an echo chamber; Ngoc is in an epistemic bubble","Both are in echo chambers","Both are in epistemic bubbles"],e:"C. Thi Nguyen: epistemic bubble = tiếng nói khác bị loại do bỏ sót (không nghe thấy). Echo chamber = tiếng nói khác bị chủ động làm mất uy tín (không tin)."},
+{t:6,q:"Twenty websites report the same surprising statistic, but all copied it from one unverified blog post. Treating this as strong confirmation is:",o:["Spurious corroboration","Expert consensus","Replication","Peer review"],e:"Spurious corroboration: có vẻ nhiều nguồn độc lập nói giống nhau nhưng thực chất không độc lập."},
+{t:6,q:"The tendency to believe claims simply because we have heard them repeated many times is:",o:["The illusory truth effect","The representativeness heuristic","Confirmation bias","The bias blind spot"],e:"Illusory truth effect (System 1): suy ra sự thật từ sự lặp lại; có thể do familiarity heuristic hoặc processing fluency."},
+{t:6,q:"Why do deepfakes pose an epistemic problem, according to the lecture?",o:["They undermine photos, video and audio as powerful sources of evidence","They make people more sceptical of written text","They are illegal in most countries","They only affect celebrities"],e:"Ảnh/video/ghi âm rõ từng là bằng chứng mạnh; deepfake không phân biệt được với thật làm suy yếu nguồn bằng chứng này."},
+{t:6,q:"What is the ‘problem of source-citation’ for online information?",o:["Online claims typically do not cite sources, so readers cannot check the evidence relied on","Online sources cite too many references","Citations make claims less trustworthy","Only peer-reviewed work may be cited"],e:"Công trình học thuật phải trích nguồn để người đọc kiểm tra bằng chứng; thông tin trực tuyến thường không trích nguồn."},
+{t:6,q:"Which is described as perhaps the clearest indicator of expertise, though it is often unavailable?",o:["A person’s track record","Their confidence when speaking","Their number of social media followers","Their willingness to answer any question"],e:"Track record: nhiều tuyên bố sai trước đây → giảm độ tin; nhiều tuyên bố đúng → tăng. Nhưng thường ta không kiểm tra được."},
+/* ---------- 7. SCIENCE ---------- */
+{t:7,q:"Which is NOT one of the factors the lecture gives for why it is rational to trust the sciences?",o:["Scientists are never biased","Peer review","Transparency and replication","The track record of the sciences"],e:"Các yếu tố: phương pháp khoa học (thí nghiệm có kiểm soát), peer review, minh bạch & tái lập, cơ cấu khuyến khích nhận thức, track record. Bài giảng không nói nhà khoa học không bao giờ thiên kiến."},
+{t:7,q:"Why is a detailed description of methodology in high-quality journals important?",o:["It allows other teams to replicate the experiment, safeguarding against fraud and honest error","It makes papers longer and therefore more prestigious","It guarantees the results are true","It removes the need for peer review"],e:"Sự minh bạch cho phép tái lập → hàng rào chống gian lận và cả những tuyên bố sai không do gian lận."},
+{t:7,q:"How do epistemic incentive structures in science support trust?",o:["Discoveries bring prestige, while debunked ‘discoveries’ bring reputational damage","Scientists are paid more for longer papers","Journals reward negative results more than positive ones","Scientists cannot lose their jobs"],e:"Uy tín gắn với phát hiện mới (khuyến khích kết quả đúng); bị bác bỏ gây tổn hại uy tín (ngăn kết quả sai)."},
+{t:7,q:"Peer review, transparency and epistemic incentives together make science:",o:["Self-correcting: false claims tend to be discovered and retracted over time","Infallible: false claims are never published","Independent of testimony","Purely deductive"],e:"Khoa học tự điều chỉnh: dù có tuyên bố sai, theo thời gian chúng bị phát hiện và rút lại."},
+{t:7,q:"In the fortune-teller thought experiment (Lyons & Ward), what is the crucial point?",o:["Reliable performance alone can justify believing someone has knowledge, even without knowing how they do it","We should never trust predictions we cannot explain","Predicting the future is impossible","Scientific knowledge is no different from fortune-telling"],e:"Không cần biết cô ấy làm thế nào; độ tin cậy của thành tích là bằng chứng tuyệt vời. Tương tự, thành công của khoa học là bằng chứng mạnh rằng nhà khoa học biết điều họ nói."},
+{t:7,q:"The ‘track record’ argument for trusting science can be reconstructed as:",o:["An inductive generalisation followed by a statistical syllogism","A deductive syllogism followed by an abduction","An argument from analogy only","A double-blind experiment"],e:"(1) Phần lớn tuyên bố khoa học quan sát được là đúng → phần lớn tuyên bố khoa học đúng (khái quát quy nạp). (2) p là tuyên bố khoa học → p đúng (tam đoạn luận thống kê)."},
+{t:7,q:"Examples such as phrenology, lobotomies and Oxycontin’s alleged ‘low risk of addiction’ raise which worry about the track-record argument?",o:["Its inductive sample may be biased toward successful science","It commits equivocation on the word ‘science’","It is deductively invalid","It relies on the gambler’s fallacy"],e:"Các ví dụ khoa học tồi cho thấy mẫu quy nạp có thể thiên lệch (chỉ nhìn vào thành công)."},
+{t:7,q:"In 2012, Amgen tried to replicate 53 oncology studies. Approximately what proportion replicated successfully?",o:["About 11% (6 studies)","About 89% (47 studies)","About 50%","About 95%"],e:"Chỉ 6/53 (11%) tái lập thành công; 47 (89%) thất bại – minh họa khủng hoảng tái lập."},
+{t:7,q:"Ego depletion — the idea that willpower is a resource that can be used up — is discussed as an example of:",o:["A once well-supported result that failed to replicate in later major studies","A result confirmed by every replication attempt","A deepfake in scientific publishing","Fraud by a single researcher"],e:"Ego depletion từng được nhiều nghiên cứu ủng hộ, nhưng các nghiên cứu lớn gần đây không tìm thấy bằng chứng. Tương tự: infant imitation."},
+{t:7,q:"Why do non-epistemic incentives at journals tend to amplify false positives?",o:["Journals gain prestige from citations, which interesting positive results attract","Journals are required to publish every negative result","Reviewers are paid per rejected paper","Positive results are always true"],e:"Tạp chí muốn được trích dẫn → ưu tiên kết quả dương tính ‘thú vị’ bất kể đúng sai → khuếch đại dương tính giả, ít công bố kết quả đúng nhưng nhàm chán."},
+{t:7,q:"What is a p-value?",o:["The probability of obtaining data at least as strong as observed, assuming the null hypothesis","The probability that the hypothesis is true given the data","The probability that the null hypothesis is true","The proportion of experiments that replicate"],e:"p-value = Prob(data at least as strong as observed | h0). Không phải xác suất giả thuyết đúng."},
+{t:7,q:"‘The experiment had p = 0.05, so there is a 95% probability that the hypothesis is true.’ What is wrong with this reasoning?",o:["It commits a base rate fallacy, ignoring the prior probability of the hypothesis","Nothing; this is the definition of a p-value","p = 0.05 means a 95% chance that the null hypothesis is true","It should say there is a 5% probability that the hypothesis is true"],e:"Muốn biết posterior của h cần: prior của h, xác suất kết quả khi h đúng, và khi h sai. p-value chỉ cho biết cái thứ ba."},
+{t:7,q:"Which practice is NOT a form of p-hacking?",o:["Fixing the sample size before collecting data and reporting all results","Stopping data collection as soon as a significant result appears","Measuring many variables and reporting only the significant correlations","Finding ad hoc reasons to exclude inconvenient data points"],e:"Định trước cỡ mẫu và báo cáo mọi kết quả là thực hành tốt. Các lựa chọn còn lại (cùng với chạy lặp lại thí nghiệm, đổi biến sau khi có dữ liệu) là p-hacking."},
+{t:7,q:"In Bayesian terms, why does p-hacking lower the value of experimental evidence?",o:["It lowers the prior of tested hypotheses and raises the expectedness of ‘significant’ results","It raises the prior and lowers the likelihood","It makes the likelihood exactly zero","It turns the null hypothesis into the hypothesis"],e:"Thử nhiều giả thuyết tùy tiện → prior thấp (vd. 1/100). Tăng khả năng tìm & báo cáo kết quả ‘có ý nghĩa’ do ngẫu nhiên → expectedness cao (thử đến khi dương tính ⇒ Prob(e)=1). Cả hai làm posterior thấp."},
+{t:7,q:"A lab tests 100 hypotheses, all of which are in fact false, using p < 0.05 as the threshold. About how many ‘statistically significant’ results should they expect?",o:["About 5","About 0","About 50","About 95"],e:"Với ngưỡng 0,05, khoảng 1/20 thí nghiệm cho kết quả có ý nghĩa do ngẫu nhiên → ~5/100."},
+{t:7,q:"Two independent teams test the same hypothesis at p = 0.05. What is the probability that both obtain a false positive?",o:["0.0025 (0.25%)","0.1 (10%)","0.05 (5%)","0.025 (2.5%)"],e:"0,05 × 0,05 = 0,0025. Tái lập rất quan trọng."},
+{t:7,q:"Which epistemic lesson does the lecture draw from the mathematics of replication?",o:["Established science is far more strongly confirmed than recent results","Recent results are more reliable because methods have improved","Replication is unnecessary when p < 0.05","A single study with p < 0.05 is conclusive"],e:"Kết quả được nhiều nhóm độc lập tái lập có xác suất dương tính giả cực nhỏ → khoa học đã thiết lập vững hơn nhiều so với kết quả mới."},
+{t:7,q:"In an experiment testing whether A causes B, the null hypothesis h0 is:",o:["There is no causal relationship between A and B","A causes B","B causes A","A and B are confounded by C"],e:"Giả thuyết h thường là A có quan hệ nhân quả với B; h0 là không có quan hệ đó."},
+{t:7,q:"Why are individual scientists incentivised to publish positive, interesting results regardless of their truth?",o:["Publications and citations drive contract renewal, career and grant opportunities","They are legally required to find positive results","Negative results cannot be written up","Peer reviewers reject all replications"],e:"Không công bố đủ → khó giữ hợp đồng; nhiều trích dẫn → uy tín, cơ hội, tài trợ. Đây là cơ cấu khuyến khích phi nhận thức."},
+/* ---------- 8. RHETORIC ---------- */
+{t:8,q:"How did Aristotle characterise rhetoric?",o:["The ability to see what is possibly persuasive in every given case","Any attempt to persuade without giving good reasons","The art of deceiving an audience","The study of valid deductive arguments"],e:"Aristotle: khả năng nhận ra điều có thể thuyết phục trong mỗi trường hợp. Định nghĩa tiêu cực (Bowell et al.) mới nói đến việc không đưa lý do tốt."},
+{t:8,q:"On the negative definition (Bowell, Cowan & Kemp), rhetoric is any verbal or written attempt to persuade that:",o:["Does not attempt to give good reasons, but motivates belief, desire or action by other means","Uses emotional language of any kind","Is delivered orally rather than in writing","Appeals to an expert"],e:"Định nghĩa: nỗ lực thuyết phục ai tin, muốn hay làm điều gì mà không cố đưa lý do tốt, thúc đẩy bằng cách khác."},
+{t:8,q:"A speaker begins: ‘As a nurse who has worked twenty years in intensive care…’. This mainly appeals to:",o:["Êthos","Pathos","Logos","Ad populum"],e:"Êthos: thuyết phục qua phẩm chất/uy tín người nói. Pathos: cảm xúc người nghe. Logos: bản thân lập luận."},
+{t:8,q:"A charity advert shows a crying, starving child with sad music. This mainly appeals to:",o:["Pathos","Êthos","Logos","Negative categorisation"],e:"Pathos: thuyết phục qua trạng thái cảm xúc của người nghe."},
+{t:8,q:"Why does the lecture say êthos is NOT necessarily irrational?",o:["Whether a speaker is plausibly competent and sincere is essential to whether we can trust their testimony","Charismatic speakers are usually right","Good-looking speakers are more often experts","Êthos is a form of deduction"],e:"Êthos chính đáng khi liên quan đến độ tin cậy (năng lực + chân thành). Phi lý khi ta tin người tự tin/lôi cuốn/ưa nhìn hơn – những yếu tố không tương quan với sự thật."},
+{t:8,q:"In Aesop’s ‘The Fox and the Grapes’, the fox decides that the grapes he cannot reach are sour. This illustrates:",o:["Motivated reasoning and rationalisation","Misleading vividness","The ‘name one’ fallacy","Presupposition-insertion"],e:"Cảm xúc (thất vọng) chứ không phải bằng chứng quyết định niềm tin; con cáo hợp lý hóa bằng một câu chuyện bề ngoài có vẻ hợp lý."},
+{t:8,q:"According to the lecture, motivated reasoning typically works by:",o:["Emotions affecting how we select, weight and evaluate evidence","Emotions directly causing beliefs without any evidence at all","Deliberately lying to oneself","Using deductive arguments with false premises"],e:"Niềm tin thường không do cảm xúc gây ra trực tiếp; cảm xúc ảnh hưởng cách ta chọn, cân, đánh giá bằng chứng. Nguy hiểm vì nó che luôn bằng chứng rằng ta đang làm vậy."},
+{t:8,q:"Which statement reflects the lecture’s view of emotion and reason?",o:["Apt emotion makes us more rational; inapt emotion makes us less rational","Emotion always impedes reason","Rationality requires eliminating all emotion","Emotions are irrelevant to evidence"],e:"Trắc ẩn/đồng cảm là sự nhạy bén với bằng chứng về trải nghiệm người khác; khiêm tốn giúp cập nhật niềm tin. Lý trí và cảm xúc không đối lập tự thân."},
+{t:8,q:"A campaign tells a heart-warming story of a chain-smoking grandmother who lived to 97, leaving the audience doubting that smoking is harmful. This ploy is:",o:["Misleading vividness","Appeal to ridicule","Negative categorisation","Ad populum"],e:"Một ví dụ sinh động → dễ nhớ → dễ được gợi lại → availability heuristic khiến ta khái quát vội vàng."},
+{t:8,q:"‘Smoking causes cancer? Name one person you personally know who died of it!’ This is:",o:["The ‘name one’ fallacy","An argument from analogy","An appeal to authority","A counterfactual"],e:"‘Name one’ fallacy: bác bỏ tuyên bố thống kê/tổng quát vì không nêu được một cá nhân cụ thể."},
+{t:8,q:"A debater responds to an opponent’s proposal with a sneering tone — ‘Oh, of course, let’s all just do that’ — without giving any reasons. This is:",o:["Appeal to ridicule","Presupposition-insertion","Misleading vividness","Equivocation"],e:"Chế giễu – nhất là dạng tinh tế (giọng khinh khỉnh) – khiến người nghe gạt bỏ quan điểm vì sợ trông ngớ ngẩn; nó làm sự ‘lố bịch’ trông như giả định chung."},
+{t:8,q:"‘Millions of people use this supplement, so it must work.’ This is:",o:["Argument ad populum","Argument from authority","Ad hominem","Abduction"],e:"Ad populum: nhiều người tin p, nên p. Ngụy biện nhưng mạnh về tu từ do áp lực tin theo số đông (đặc biệt trong nhóm)."},
+{t:8,q:"‘That’s just a conspiracy theory.’ — offered as the sole response to a claim. This is:",o:["Negative categorisation","Appeal to authority","Spurious corroboration","Statistical syllogism"],e:"Gắn quan điểm vào nhóm ‘không mong muốn’ (lỗi thời, phản khoa học, cánh tả/hữu…) không cung cấp bằng chứng nó đúng hay sai, thậm chí không chứng tỏ nhãn đó phù hợp."},
+{t:8,q:"An interviewer asks a politician: ‘Why did you hide the budget deficit from voters?’ The main rhetorical ploy is:",o:["Presupposition-insertion (a loaded question)","Appeal to ridicule","Ad populum","Misleading vividness"],e:"Câu hỏi ngầm cài giả định rằng chính trị gia đã che giấu thâm hụt. Trả lời thẳng câu hỏi là thừa nhận giả định."},
+{t:8,q:"Why is presupposition-insertion especially powerful?",o:["Presuppositions are harder to identify and challenge than explicit assertions, and negation does not cancel them","Presuppositions are always true","It appeals directly to experts","It provides strong evidence for the presupposed claim"],e:"Ta (System 1) có xu hướng chấp nhận điều có vẻ là giả định chung. Trả lời ‘không’ cho ‘Bạn đã thôi ngoáy mũi chưa?’ vẫn gợi ý giả định là đúng."},
+{t:8,q:"In the 3×3 debate format used in the course, what is the first affirmative speaker’s main role?",o:["Define the topic, set the scope, and give introductory arguments for the motion","Give rebuttals and close the debate","Only rebut anticipated arguments","Summarise both sides neutrally"],e:"Người 1 (Affirmative): định nghĩa, phạm vi, lập luận mở đầu. Người 2: lập luận khác + phản bác dự đoán. Người 3: phản bác suốt buổi và kết thúc."},
+{t:8,q:"Which is NOT one of the five criteria (each /20) in the debate assessment rubric?",o:["Confidence","Accuracy","Critical Responsiveness","Creativity"],e:"Năm tiêu chí: Accuracy, Argumentation, Analysis, Critical Responsiveness, Creativity (mỗi tiêu chí /20)."},
+{t:8,q:"Audiences tend to find more confident, charismatic and good-looking speakers more convincing. This is best described as:",o:["An irrational use of êthos, since these traits are not correlated with truth","A rational use of logos","A rational use of pathos","The illusory truth effect"],e:"Êthos trở nên phi lý khi dựa vào những đặc điểm không liên quan đến năng lực và chân thành."},
+{t:8,q:"‘Rationalising’ a belief means:",o:["Presenting evidence that superficially makes a belief look rational, when the evidence was sought and weighted in a biased way","Updating a belief in light of new evidence","Converting an argument into standard form","Testing a belief with a controlled experiment"],e:"Hợp lý hóa: câu chuyện bề ngoài hợp lý, nhưng bằng chứng đã được tìm, chọn, đánh giá thiên lệch."},
+{t:8,q:"Who speaks first in the course’s debate format?",o:["The affirmative team","The negative team","Whichever team wins a coin toss","The moderator, followed by the negative team"],e:"Affirmative (Pro) luôn nói trước, sau đó hai đội luân phiên; mỗi bài nói không quá 2 phút."}
+];
+BANK.forEach((q,i)=>q.id=i);
+
+/* ================= UTIL ================= */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const LET=["A","B","C","D"];
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const tierCol=v=>v>=80?"var(--ok)":v>=60?"var(--bm)":"var(--bad)";
+const HIST="cct_history", CUR="cct_current";
+
+/* ================= THEME / TOPBAR ================= */
+const SUN='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const isDark=()=>{const t=document.documentElement.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;};
+function paintTheme(){$("#cct-theme-b").innerHTML=isDark()?SUN:MOON;}
+$("#cct-theme-b").onclick=()=>{
+  const fb=document.getElementById("theme-b");            // reuse FinAcc's theme toggle so both stay in sync
+  if(fb) fb.click(); else { const n=isDark()?"light":"dark"; document.documentElement.setAttribute("data-theme",n); store.set("stk-theme",n); }
+  paintTheme();
+};
+const APP=$("#cct-app");
+function syncHdr(){ if(!document.body.classList.contains("subj-cct")) return; APP.style.setProperty("--hdr-h",Math.round($("#cct-topbar").getBoundingClientRect().height)+"px"); }
+function syncScroll(){ $("#cct-topbar").classList.toggle("scrolled",document.documentElement.scrollTop>4); }
+addEventListener("scroll",syncScroll,{passive:true});
+addEventListener("resize",syncHdr,{passive:true});
+
+/* ================= ROUTER ================= */
+const VIEWS=$$("#cct-app main > section[data-cview]").map(s=>s.dataset.cview);
+let view="cct";
+function show(v,anchor){
+  if(v==="cct-lam-bai" && (!EX||EX.done)) v="cct-thi-thu";
+  if(v==="cct-ket-qua" && !LAST) v="cct-thi-thu";
+  if(view==="cct-lam-bai" && v!=="cct-lam-bai" && EX && !EX.done){ saveCurrent(); stopTimer(); }
+  const resumeTimer = v==="cct-lam-bai" && EX && !EX.done && !tick;
+  view=v;
+  if(resumeTimer){ EX.start=Date.now(); startTick(); renderQ(); }
+  $$("#cct-app main > section[data-cview]").forEach(s=>s.hidden=s.dataset.cview!==v);
+  const navKey = v==="cct-lam-bai"||v==="cct-ket-qua" ? "cct-thi-thu" : v;
+  $$("#cct-nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+navKey));
+  if(v==="cct-lich-su") renderHistory();
+  if(v==="cct") renderOverview();
+  refreshResume(); renderRail();
+  if(anchor){ const el=document.getElementById(anchor); if(el){ setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),30); return; } }
+  window.scrollTo(0,0);
+}
+let lastFin="#ban-do", lastCct="#cct";
+const FIN_TITLE=()=>document.documentElement.getAttribute("data-lang")==="en"?"Financial Accounting Handbook":"Sổ Tay Kế Toán Tài Chính";
+function setSubject(isCct){
+  const was=document.body.classList.contains("subj-cct");
+  document.body.classList.toggle("subj-cct",isCct);
+  $$("[data-subj=fin]").forEach(a=>a.setAttribute("href",lastFin));
+  $$("[data-subj=cct]").forEach(a=>a.setAttribute("href",lastCct));
+  document.title=isCct?"Critical & Creative Thinking · Ôn thi giữa kỳ":FIN_TITLE();
+  if(isCct&&!was){ paintTheme(); requestAnimationFrame(syncHdr); }
+  if(!isCct&&was&&view==="cct-lam-bai"&&EX&&!EX.done){ saveCurrent(); stopTimer(); view="cct"; }
+}
+function route(){
+  const raw=decodeURIComponent(location.hash.slice(1));
+  if(!/^cct(-|$)/.test(raw)){ if(raw) lastFin="#"+raw; setSubject(false); return; }
+  lastCct="#"+raw; setSubject(true);
+  const h=raw;
+  if(VIEWS.includes(h)) return show(h);
+  const el=document.getElementById(h);
+  if(el){ const sec=el.closest("section[data-cview]"); if(sec) return show(sec.dataset.cview,h); }
+  show("cct");
+}
+function go(v){ if(location.hash==="#"+v) route(); else location.hash=v; }
+addEventListener("hashchange",route);
+
+/* ================= MODAL ================= */
+let mCb=null;
+function confirmBox(title,body,yes,yesLabel,noLabel){
+  $("#cct-mTitle").textContent=title; $("#cct-mBody").textContent=body;
+  $("#cct-mYes").textContent=yesLabel||"Đồng ý"; $("#cct-mNo").textContent=noLabel||"Hủy"; $("#cct-mNo").hidden=!yes;
+  mCb=yes; $("#cct-modal").classList.add("show");
+}
+$("#cct-mNo").onclick=()=>$("#cct-modal").classList.remove("show");
+$("#cct-mYes").onclick=()=>{$("#cct-modal").classList.remove("show"); if(mCb) mCb();};
+$("#cct-modal").addEventListener("click",e=>{if(e.target.id==="modal")$("#cct-modal").classList.remove("show")});
+
+/* ================= STATS / OVERVIEW / RAIL ================= */
+function stats(){
+  const h=store.get(HIST,[]);
+  const ex=h.filter(x=>x.total>=20);
+  const best=ex.length?Math.max(...ex.map(x=>Math.round(x.score/x.total*100))):null;
+  const avg=h.length?Math.round(h.reduce((s,x)=>s+x.score/x.total,0)/h.length*100):null;
+  const agg={}; h.forEach(x=>Object.entries(x.per||{}).forEach(([t,p])=>{agg[t]=agg[t]||{c:0,n:0};agg[t].c+=p.c;agg[t].n+=p.n;}));
+  return {h,best,avg,agg};
+}
+function refreshStats(){
+  const s=stats();
+  $$("[data-bank-n]").forEach(e=>e.textContent=BANK.length);
+  $("#cct-pill-bank").textContent=BANK.length+" câu · "+s.h.length+" lượt";
+  $("#cct-nf-best").textContent=s.best!=null?s.best+"%":"—";
+  $("#cct-nf-bar").style.width=(s.best||0)+"%";
+  $("#cct-nf-meta").textContent=BANK.length+" câu MCQ · 8 chủ đề";
+}
+function refreshResume(){
+  const c=store.get(CUR,null), on=!!(c&&!c.done);
+  $$("[data-resume-bar]").forEach(b=>b.classList.toggle("show",on));
+}
+function renderOverview(){
+  const {agg}=stats();
+  $("#cct-cgrid").innerHTML=Object.entries(TOPICS).map(([k,v])=>{
+    const n=BANK.filter(q=>q.t==k).length, a=agg[k], pct=a?Math.round(a.c/a.n*100):null;
+    return `<a class="chcard" href="#cct-l${k}"><span class="k">L${k}</span><b>${esc(v.name)}</b><p>${esc(v.blurb)}</p><span class="prog"><span>${n} câu · ${pct!=null?"đúng "+pct+"%":"chưa làm"}</span><span class="bar"><i style="width:${pct||0}%;display:block;height:100%;background:var(--grad)"></i></span></span></a>`;
+  }).join("");
+}
+function railToc(){
+  const sec=$(`#cct-app main > section[data-cview="${view}"]`); if(!sec) return "";
+  const hs=$$("h2[id]",sec); if(hs.length<2) return "";
+  return `<div class="rail-card"><div class="rail-hd"><span class="lab">Trên trang này</span><span class="rail-tag">${hs.length}</span></div><ul class="rail-toc">${hs.map(h=>{const c=h.cloneNode(true);$$(".sec",c).forEach(x=>x.remove());return `<li><a href="#${h.id}">${esc(c.textContent.trim())}</a></li>`}).join("")}</ul></div>`;
+}
+function railProgress(){
+  const {h,best,avg,agg}=stats();
+  const m=best!=null?best:0;
+  const weak=Object.keys(TOPICS).filter(t=>agg[t]).map(t=>({t,v:Math.round(agg[t].c/agg[t].n*100)})).sort((a,b)=>a.v-b.v).slice(0,3);
+  return `<div class="rail-card"><div class="rail-hd"><span class="lab">Tiến độ ôn thi</span><span class="rail-tag">${h.length} lượt</span></div>
+  <div class="tel-top"><div class="tel-ring" style="--p:${m}"><b>${best!=null?best+"%":"—"}</b></div><div class="tel-meta"><strong>${best==null?"Bắt đầu thi thử":best>=85?"Sẵn sàng đi thi!":best>=70?"Khá vững rồi":"Cần ôn thêm"}</strong><span class="muted">Điểm cao nhất (≥ 20 câu)</span></div></div>
+  <div class="tel-rows">
+   <div class="tel-row"><span>Điểm trung bình</span><span class="mono">${avg!=null?avg+"%":"—"}</span><span class="bar"><i style="width:${avg||0}%"></i></span></div>
+   ${weak.map(w=>`<div class="tel-row"><span>Yếu: L${w.t} ${esc(TOPICS[w.t].short)}</span><span class="mono">${w.v}%</span><span class="bar"><i style="width:${w.v}%"></i></span></div>`).join("")}
+  </div>
+  <div class="rail-ex-foot" style="margin-top:.8rem"><button type="button" class="btn pri sm" data-quick>Thi thử 50 câu · 60′</button></div></div>`;
+}
+function railCheat(){
+  return `<div class="rail-card"><div class="rail-hd"><span class="lab">Tra cứu nhanh</span></div><div class="f-mini">
+  <div><code>P(p or q) = P(p)+P(q)−P(p&amp;q)</code>General disjunction</div>
+  <div><code>P(p&amp;q) = P(q)×P(p|q)</code>General conjunction</div>
+  <div><code>P(p|q) = P(p&amp;q)/P(q)</code>Conditional</div>
+  <div><code>P(h|e) = P(h)·P(e|h)/P(e)</code>Bayes</div>
+  <div><code>p-value = P(data | h0)</code>Không phải P(h đúng)</div>
+  <div><code>sound = valid + true premises</code>Deduction</div></div></div>`;
+}
+function railExam(){
+  if(!EX) return "";
+  const answered=EX.items.filter(x=>x.ans!==null).length, fl=EX.items.filter(x=>x.flag).length;
+  return `<div class="rail-card"><div class="rail-hd"><span class="lab">Theo dõi làm bài</span><span class="rail-tag">${answered}/${EX.items.length}</span></div>
+  <div class="tel-rows"><div class="tel-row"><span>Đã trả lời</span><span class="mono">${answered}/${EX.items.length}</span><span class="bar"><i style="width:${answered/EX.items.length*100}%"></i></span></div>
+  <div class="tel-row"><span>Đánh dấu</span><span class="mono">${fl}</span></div></div>
+  <div class="rail-ex-foot" style="margin-top:.8rem"><button type="button" class="btn pri sm" data-submit>${EX.mode==="exam"?"Nộp bài":"Kết thúc"}</button></div></div>`;
+}
+function renderRail(){
+  const r=$("#cct-side-rail");
+  if(view==="cct-lam-bai"){ r.innerHTML=railExam()+railCheat(); return; }
+  r.innerHTML=railToc()+railProgress()+railCheat();
+}
+
+/* ================= GLOBAL CLICKS ================= */
+document.addEventListener("click",e=>{
+  const p=e.target.closest("[data-practice]"); if(p){ startExam({mode:"practice",n:10,minutes:0,topics:[+p.dataset.practice]}); return; }
+  if(e.target.closest("[data-quick]")){ startExam({mode:"exam",n:50,minutes:60,topics:[1,2,3,4,5,6,7,8]}); return; }
+  if(e.target.closest("[data-resume]")){ resume(); return; }
+  if(e.target.closest("[data-submit]")){ askSubmit(); return; }
+  if(e.target.closest("[data-discard]")) confirmBox("Bỏ bài làm dở?","Bài làm hiện tại sẽ bị xóa và không được lưu vào lịch sử.",()=>{store.del(CUR);EX=null;refreshResume();},"Bỏ bài");
+});
+
+/* ================= SETUP ================= */
+let setupMode="exam", setupN="50", setupT="60";
+$$(".c-mode").forEach(m=>m.onclick=()=>{setupMode=m.dataset.mode;$$(".c-mode").forEach(x=>x.classList.toggle("on",x===m));$("#cct-timeField").hidden=setupMode!=="exam";});
+function chipGroup(id,set){$$("#"+id+" .chip").forEach(c=>c.onclick=()=>{$$("#"+id+" .chip").forEach(x=>x.classList.toggle("on",x===c));set(c.dataset.v);});}
+chipGroup("cct-pickN",v=>setupN=v); chipGroup("cct-pickT",v=>setupT=v);
+$("#cct-pickTopics").innerHTML=Object.entries(TOPICS).map(([k,v])=>`<button type="button" class="chip on" data-t="${k}">L${k} · ${esc(v.short)} <span style="opacity:.6">(${BANK.filter(q=>q.t==k).length})</span></button>`).join("");
+$$("#cct-pickTopics .chip").forEach(c=>c.onclick=()=>c.classList.toggle("on"));
+$("#cct-allT").onclick=()=>$$("#cct-pickTopics .chip").forEach(c=>c.classList.add("on"));
+$("#cct-noneT").onclick=()=>$$("#cct-pickTopics .chip").forEach(c=>c.classList.remove("on"));
+$("#cct-startBtn").onclick=()=>{
+  const topics=$$("#cct-pickTopics .chip.on").map(c=>+c.dataset.t);
+  if(!topics.length){confirmBox("Chưa chọn chủ đề","Hãy chọn ít nhất một chủ đề.",null,"OK");return;}
+  startExam({mode:setupMode,n:setupN==="all"?9999:+setupN,minutes:setupMode==="exam"?+setupT:0,topics});
+};
+
+/* ================= EXAM ENGINE ================= */
+let EX=null, tick=null, LAST=null;
+function pickQuestions(n,topics){
+  const pools={}; topics.forEach(t=>pools[t]=shuffle(BANK.filter(q=>q.t===t)));
+  n=Math.min(n,topics.reduce((s,t)=>s+pools[t].length,0));
+  const quota={}; topics.forEach(t=>quota[t]=0);
+  let left=n;
+  while(left>0){ let moved=false; for(const t of shuffle(topics)){ if(left<=0)break; if(quota[t]<pools[t].length){quota[t]++;left--;moved=true;} } if(!moved)break; }
+  let out=[]; topics.forEach(t=>out=out.concat(pools[t].slice(0,quota[t])));
+  return shuffle(out).map(q=>q.id);
+}
+function startExam({mode,n,minutes,topics,ids}){
+  const begin=()=>{
+    const qids=ids?shuffle(ids):pickQuestions(n,topics);
+    EX={mode,items:qids.map(id=>({id,order:shuffle([0,1,2,3]),ans:null,flag:false})),cur:0,start:Date.now(),limit:minutes?minutes*60:0,elapsed:0,done:false};
+    saveCurrent(); openExam();
+  };
+  const c=store.get(CUR,null);
+  if(c&&!c.done&&(!EX||EX.done||view!=="cct-lam-bai")){ confirmBox("Bạn đang có bài làm dở","Bắt đầu bài mới sẽ xóa bài làm dở hiện tại.",()=>{store.del(CUR);begin();},"Bắt đầu bài mới"); return; }
+  begin();
+}
+function resume(){ const c=store.get(CUR,null); if(!c)return; EX=c; EX.start=Date.now(); openExam(); if(EX.limit&&EX.elapsed>=EX.limit) submit(true); }
+const elapsedNow=()=>EX?EX.elapsed+(Date.now()-EX.start)/1000:0;
+function saveCurrent(){ if(EX&&!EX.done) store.set(CUR,{...EX,elapsed:elapsedNow(),start:Date.now()}); }
+function stopTimer(){ if(tick){clearInterval(tick);tick=null;} if(EX){EX.elapsed=elapsedNow();EX.start=Date.now();} }
+function openExam(){
+  $("#cct-modeTag").textContent=EX.mode==="exam"?"Thi thử":"Luyện tập";
+  $("#cct-submitBtn").textContent=EX.mode==="exam"?"Nộp bài":"Kết thúc & xem kết quả";
+  $("#cct-legend").innerHTML=EX.mode==="exam"
+    ?`<span><i style="background:var(--grad-soft);border-color:var(--accent)"></i>Đã trả lời</span><span><i style="background:var(--bm)"></i>Đánh dấu</span>`
+    :`<span><i style="background:var(--okbg);border-color:var(--ok)"></i>Đúng</span><span><i style="background:var(--badbg);border-color:var(--bad)"></i>Sai</span><span><i style="background:var(--bm)"></i>Đánh dấu</span>`;
+  $("#cct-gridNav").innerHTML=EX.items.map((_,i)=>`<button type="button" data-i="${i}">${i+1}</button>`).join("");
+  $$("#cct-gridNav button").forEach(b=>b.onclick=()=>{EX.cur=+b.dataset.i;renderQ();window.scrollTo({top:$("#cct-app main").offsetTop-80,behavior:"smooth"});});
+  go("cct-lam-bai");
+  renderQ();
+  startTick();
+}
+function startTick(){
+  if(tick) clearInterval(tick);
+  updateTimer();
+  tick=setInterval(()=>{updateTimer(); if(Math.round(elapsedNow())%10===0) saveCurrent();},1000);
+}
+function updateTimer(){
+  if(!EX||EX.done) return;
+  const el=$("#cct-timer"), e=elapsedNow();
+  if(EX.limit){ const r=EX.limit-e; el.textContent=fmt(r); el.classList.toggle("low",r<=300); if(r<=0) submit(true); }
+  else { el.textContent=fmt(e); el.classList.remove("low"); }
+}
+function paint(){
+  $$("#cct-gridNav button").forEach((b,i)=>{
+    const it=EX.items[i]; b.className="";
+    if(it.ans!==null) b.classList.add(EX.mode==="practice"?(it.order[it.ans]===0?"ok":"no"):"ans");
+    if(it.flag) b.classList.add("flag");
+    if(i===EX.cur) b.classList.add("cur");
+  });
+  const a=EX.items.filter(x=>x.ans!==null).length;
+  $("#cct-prog").style.width=(a/EX.items.length*100)+"%";
+  $("#cct-progTxt").textContent=a+"/"+EX.items.length;
+  if(view==="cct-lam-bai") renderRail();
+}
+function renderQ(){
+  const it=EX.items[EX.cur], q=BANK[it.id], locked=EX.mode==="practice"&&it.ans!==null;
+  $("#cct-qNum").textContent="Câu "+(EX.cur+1)+"/"+EX.items.length;
+  $("#cct-qTopic").textContent="L"+q.t+" · "+TOPICS[q.t].short;
+  $("#cct-qText").textContent=q.q;
+  $("#cct-qOpts").innerHTML=it.order.map((oi,pos)=>{
+    let c="c-opt"; if(locked){ if(oi===0)c+=" right"; else if(pos===it.ans)c+=" wrong"; } else if(pos===it.ans) c+=" sel";
+    return `<button type="button" class="${c}" data-pos="${pos}" ${locked?"disabled":""}><span class="k">${LET[pos]}</span><span>${esc(q.o[oi])}</span></button>`;
+  }).join("");
+  $$("#cct-qOpts .c-opt").forEach(b=>b.onclick=()=>choose(+b.dataset.pos));
+  $("#cct-qExplain").innerHTML=locked?expHTML(q,it.order[it.ans]===0):"";
+  $("#cct-prevBtn").disabled=EX.cur===0;
+  $("#cct-nextBtn").textContent=EX.cur===EX.items.length-1?(EX.mode==="exam"?"Nộp bài":"Xem kết quả"):"Câu tiếp →";
+  $("#cct-flagBtn").classList.toggle("on",it.flag);
+  $("#cct-flagBtn").textContent=it.flag?"⚑ Đã đánh dấu":"⚑ Đánh dấu";
+  paint();
+}
+const expHTML=(q,ok)=>`<div class="c-exp" style="border-left-color:${ok?"var(--ok)":"var(--bad)"}"><b style="color:${ok?"var(--ok)":"var(--bad)"}">${ok?"✓ Chính xác":"✗ Chưa đúng"} — Đáp án: ${esc(q.o[0])}</b>${esc(q.e)}</div>`;
+function choose(pos){ const it=EX.items[EX.cur]; if(EX.mode==="practice"&&it.ans!==null)return; it.ans=(EX.mode==="exam"&&it.ans===pos)?null:pos; saveCurrent(); renderQ(); }
+$("#cct-prevBtn").onclick=()=>{if(EX.cur>0){EX.cur--;renderQ();}};
+$("#cct-nextBtn").onclick=()=>{if(EX.cur<EX.items.length-1){EX.cur++;renderQ();}else askSubmit();};
+$("#cct-flagBtn").onclick=()=>{const it=EX.items[EX.cur];it.flag=!it.flag;saveCurrent();renderQ();};
+$("#cct-submitBtn").onclick=()=>askSubmit();
+$("#cct-quitBtn").onclick=()=>{saveCurrent();stopTimer();go("cct");};
+function askSubmit(){
+  if(!EX||EX.done) return;
+  const un=EX.items.filter(x=>x.ans===null).length, fl=EX.items.filter(x=>x.flag).length;
+  let msg=un?`Còn ${un} câu chưa trả lời.`:"Bạn đã trả lời tất cả các câu."; if(fl) msg+=` Có ${fl} câu đang đánh dấu.`;
+  confirmBox(EX.mode==="exam"?"Nộp bài?":"Kết thúc luyện tập?",msg,()=>submit(false),EX.mode==="exam"?"Nộp bài":"Kết thúc");
+}
+document.addEventListener("keydown",e=>{
+  if(!document.body.classList.contains("subj-cct")||view!=="cct-lam-bai"||!EX||EX.done||$("#cct-modal").classList.contains("show")) return;
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey) return;
+  const k=e.key.toLowerCase(), map={a:0,b:1,c:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if(k in map){choose(map[k]);e.preventDefault();}
+  else if(e.key==="ArrowRight"&&EX.cur<EX.items.length-1){EX.cur++;renderQ();}
+  else if(e.key==="ArrowLeft"&&EX.cur>0){EX.cur--;renderQ();}
+  else if(k==="f"){$("#cct-flagBtn").click();}
+});
+
+/* ================= RESULT ================= */
+function submit(auto){
+  if(!EX||EX.done) return;
+  stopTimer(); EX.done=true;
+  const items=EX.items.map(it=>({...it,correct:it.ans!==null&&it.order[it.ans]===0}));
+  const score=items.filter(x=>x.correct).length, per={};
+  items.forEach(it=>{const t=BANK[it.id].t;per[t]=per[t]||{c:0,n:0};per[t].n++;if(it.correct)per[t].c++;});
+  LAST={mode:EX.mode,items,score,total:items.length,per,secs:Math.round(EX.limit?Math.min(EX.elapsed,EX.limit):EX.elapsed),auto};
+  const h=store.get(HIST,[]); h.unshift({date:Date.now(),mode:EX.mode,score,total:items.length,per,secs:LAST.secs}); store.set(HIST,h.slice(0,100));
+  store.del(CUR); refreshStats();
+  renderResult(); go("cct-ket-qua");
+}
+function renderResult(){
+  const r=LAST, pct=Math.round(r.score/r.total*100);
+  $("#cct-resEyebrow").textContent=(r.mode==="exam"?"Thi thử":"Luyện tập")+" · "+r.total+" câu";
+  $("#cct-resTitle").textContent=pct>=85?"Rất tốt — sẵn sàng đi thi!":pct>=70?"Khá ổn, xem lại các câu sai nhé":pct>=50?"Cần ôn thêm các chủ đề yếu":"Nên đọc lại bài rồi làm lại";
+  $("#cct-ring").style.setProperty("--p",pct); $("#cct-ring").style.setProperty("--c",tierCol(pct));
+  $("#cct-ring").innerHTML=`<div>${pct}%<small>${r.score}/${r.total} câu đúng</small></div>`;
+  const wrong=r.items.filter(x=>!x.correct).length, skip=r.items.filter(x=>x.ans===null).length;
+  $("#cct-scoreSub").textContent=`${fmt(r.secs)} · ${wrong-skip} sai · ${skip} bỏ trống${r.auto?" · hết giờ, tự nộp":""}`;
+  $("#cct-retryWrongBtn").disabled=wrong===0;
+  $("#cct-barList").innerHTML=Object.keys(TOPICS).filter(t=>r.per[t]).map(t=>{const p=r.per[t],v=Math.round(p.c/p.n*100);return `<div class="c-tb"><a href="#cct-l${t}" style="color:var(--ink);text-decoration:none">L${t} · ${esc(TOPICS[t].short)}</a><span class="bar"><i style="width:${v}%;background:${tierCol(v)}"></i></span><span class="n">${p.c}/${p.n}</span></div>`}).join("");
+  setFilter("all");
+}
+function setFilter(f){
+  $$("#cct-filters .chip").forEach(b=>b.classList.toggle("on",b.dataset.f===f));
+  const list=LAST.items.map((it,i)=>({...it,i})).filter(it=>f==="all"||(f==="wrong"&&!it.correct)||(f==="right"&&it.correct)||(f==="flag"&&it.flag));
+  $("#cct-reviewList").innerHTML=list.length?list.map(it=>{
+    const q=BANK[it.id];
+    const tag=it.ans===null?'<span class="c-tag sk">Bỏ trống</span>':it.correct?'<span class="c-tag ok">Đúng</span>':'<span class="c-tag no">Sai</span>';
+    const opts=it.order.map((oi,pos)=>{let c="c-opt";if(oi===0)c+=" right";else if(pos===it.ans)c+=" wrong";return `<div class="${c}"><span class="k">${LET[pos]}</span><span>${esc(q.o[oi])}${pos===it.ans?' <span class="muted" style="font-size:.78rem">(bạn chọn)</span>':""}</span></div>`}).join("");
+    return `<div class="c-rv"><div class="c-meta"><span class="c-tag">Câu ${it.i+1}</span><span class="c-tag">L${q.t} · ${esc(TOPICS[q.t].short)}</span>${tag}${it.flag?'<span class="c-tag sk">⚑</span>':""}</div><p class="c-qtext">${esc(q.q)}</p><div class="c-opts">${opts}</div><div class="c-exp"><b>Giải thích</b>${esc(q.e)}</div></div>`;
+  }).join(""):'<p class="muted">Không có câu nào trong mục này.</p>';
+}
+$$("#cct-filters .chip").forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
+$("#cct-retryWrongBtn").onclick=()=>{const ids=LAST.items.filter(x=>!x.correct).map(x=>x.id);if(ids.length)startExam({mode:"practice",ids,minutes:0});};
+
+/* ================= HISTORY ================= */
+function renderHistory(){
+  const {h,agg}=stats();
+  if(!h.length){$("#cct-histTopic").innerHTML='<p class="muted">Chưa có lượt làm bài nào. <a href="#cct-thi-thu">Bắt đầu thi thử →</a></p>';$("#cct-histTable").innerHTML="";return;}
+  $("#cct-histTopic").innerHTML=`<div class="c-card" style="margin-top:1rem"><span class="lab">Độ chính xác tích lũy theo chủ đề</span>`+Object.keys(TOPICS).filter(t=>agg[t]).map(t=>{const v=Math.round(agg[t].c/agg[t].n*100);return `<div class="c-tb"><a href="#cct-l${t}" style="color:var(--ink);text-decoration:none">L${t} · ${esc(TOPICS[t].short)}</a><span class="bar"><i style="width:${v}%;background:${tierCol(v)}"></i></span><span class="n">${v}%</span></div>`}).join("")+`</div>`;
+  $("#cct-histTable").innerHTML="<tr><th>Thời gian</th><th>Chế độ</th><th>Điểm</th><th>%</th><th>Thời lượng</th></tr>"+h.map(x=>{const d=new Date(x.date);return `<tr><td>${d.toLocaleDateString("vi-VN")} ${d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</td><td>${x.mode==="exam"?"Thi thử":"Luyện tập"}</td><td class="mono">${x.score}/${x.total}</td><td class="mono"><b>${Math.round(x.score/x.total*100)}%</b></td><td class="mono">${fmt(x.secs||0)}</td></tr>`}).join("");
+}
+$("#cct-clearHist").onclick=()=>confirmBox("Xóa lịch sử?","Toàn bộ lịch sử làm bài CCT trên trình duyệt này sẽ bị xóa.",()=>{store.del(HIST);refreshStats();renderHistory();renderRail();},"Xóa");
+addEventListener("beforeunload",()=>{if(view==="cct-lam-bai")saveCurrent();});
+
+/* ================= INIT ================= */
+// FinAcc account gating marks every .nav link as locked for guests; CCT content is always free
+$$("#cct-nav a").forEach(a=>a.classList.remove("locked"));
+paintTheme(); refreshStats();
+if("ResizeObserver" in window) new ResizeObserver(syncHdr).observe($("#cct-topbar"));
+// keep CCT theme icon in sync when FinAcc's own toggle is used
+new MutationObserver(paintTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+route();
+
 })();
 </script>
 </body>
